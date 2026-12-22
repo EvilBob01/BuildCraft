@@ -68,12 +68,12 @@ public class TileMiningWell extends TileMiner {
                 progress = 0;
                 level.destroyBlockProgress(currentPos.hashCode(), currentPos, -1);
                 BlockUtil.breakBlockAndGetDrops(
-                    (ServerLevel) world,
+                    (ServerLevel) level,
                     currentPos,
                     new ItemStack(Items.DIAMOND_PICKAXE),
                     getOwner()
                 ).ifPresent(stacks ->
-                    stacks.forEach(stack -> InventoryUtil.addToBestAcceptor(level, pos, null, stack))
+                    stacks.forEach(stack -> InventoryUtil.addToBestAcceptor(level, worldPosition, null, stack))
                 );
                 nextPos();
             } else {

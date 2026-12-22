@@ -250,7 +250,7 @@ public class TileArchitectTable extends TileBC_Neptune implements ITickable, IDe
 
     private ISchematicBlock readSchematicBlock(BlockPos worldScanPos) {
         return SchematicBlockManager.getSchematicBlock(new SchematicBlockContext(
-            world,
+            level,
             box.min(),
             worldScanPos,
             level.getBlockState(worldScanPos),
@@ -262,7 +262,7 @@ public class TileArchitectTable extends TileBC_Neptune implements ITickable, IDe
         level.getEntitiesOfClass(Entity.class, box.getBoundingBox()).stream()
             .map(entity ->
                 SchematicEntityManager.getSchematicEntity(new SchematicEntityContext(
-                    world,
+                    level,
                     box.min(),
                     entity
                 ))
@@ -354,7 +354,7 @@ public class TileArchitectTable extends TileBC_Neptune implements ITickable, IDe
     @Override
     public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
-        nbt.put("box", box.saveAdditional());
+        nbt.put("box", box.writeToNBT());
         nbt.putBoolean("markerBox", markerBox);
         if (boxIterator != null) {
             nbt.put("iter", boxIterator.writeToNbt());

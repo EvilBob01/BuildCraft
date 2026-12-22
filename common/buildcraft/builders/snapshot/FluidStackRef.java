@@ -32,7 +32,7 @@ public class FluidStackRef {
         String fluidName = fluid
             .get(nbt)
             .orElseThrow(NullPointerException::new)
-            .getString();
+            .getAsString();
         Fluid f = BuiltInRegistries.FLUID.get(ResourceLocation.tryParse(fluidName));
         return new FluidStack(
             Objects.requireNonNull(f),

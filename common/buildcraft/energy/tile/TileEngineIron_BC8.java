@@ -357,7 +357,7 @@ public class TileEngineIron_BC8 extends TileEngineBase_BC8 {
 
     private boolean isResidue(FluidStack fluid) {
         // If this is the client then we don't have a current fuel- just trust the server that its correct
-        if (world != null && level.isClientSide) {
+        if (level != null && level.isClientSide) {
             return true;
         }
         if (currentFuel instanceof IDirtyFuel) {

@@ -106,7 +106,7 @@ public class ItemSchematicSingle extends ItemBC_Neptune {
             if (schematicBlock.isAir()) {
                 return InteractionResult.FAIL;
             }
-            NBTUtilBC.getItemData(stack).put(NBT_KEY, SchematicBlockManager.saveAdditional(schematicBlock));
+            NBTUtilBC.getItemData(stack).put(NBT_KEY, SchematicBlockManager.writeToNBT(schematicBlock));
             return InteractionResult.SUCCESS;
         } else {
             BlockPos placePos = pos;
@@ -181,7 +181,7 @@ public class ItemSchematicSingle extends ItemBC_Neptune {
 
     public static ISchematicBlock getSchematic(@Nonnull ItemStack stack) throws InvalidInputDataException {
         if (stack.getItem() instanceof ItemSchematicSingle) {
-            return SchematicBlockManager.loadAdditional(NBTUtilBC.getItemData(stack).getCompound(NBT_KEY));
+            return SchematicBlockManager.readFromNBT(NBTUtilBC.getItemData(stack).getCompound(NBT_KEY));
         }
         return null;
     }

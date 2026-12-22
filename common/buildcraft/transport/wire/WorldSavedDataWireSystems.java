@@ -202,7 +202,7 @@ public class WorldSavedDataWireSystems extends SavedData {
         ListTag entriesList = new ListTag();
         wireSystems.forEach((wireSystem, powered) -> {
             CompoundTag entry = new CompoundTag();
-            entry.put("wireSystem", wireSystem.saveAdditional());
+            entry.put("wireSystem", wireSystem.writeToNBT());
             entry.putBoolean("powered", powered);
             entriesList.add(entry);
         });

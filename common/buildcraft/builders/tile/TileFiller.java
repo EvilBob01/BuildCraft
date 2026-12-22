@@ -346,7 +346,7 @@ public class TileFiller extends TileBC_Neptune
         nbt.putBoolean("finished", finished);
         nbt.putByte("lockedTicks", lockedTicks);
         nbt.put("mode", NBTUtilBC.writeEnum(mode));
-        nbt.put("box", box.saveAdditional());
+        nbt.put("box", box.writeToNBT());
         if (addon != null) {
             nbt.putUUID("addonVolumeBoxId", addon.volumeBox.id);
             nbt.put("addonSlot", NBTUtilBC.writeEnum(addon.getSlot()));
@@ -415,7 +415,7 @@ public class TileFiller extends TileBC_Neptune
 
     @Override
     public Level getWorldBC() {
-        return world;
+        return level;
     }
 
     public int getCountToPlace() {
@@ -433,7 +433,7 @@ public class TileFiller extends TileBC_Neptune
 
     @Override
     public BlockPos getBuilderPos() {
-        return pos;
+        return worldPosition;
     }
 
     @Override
@@ -475,7 +475,7 @@ public class TileFiller extends TileBC_Neptune
 
     @Override
     public Level getFillerWorld() {
-        return world;
+        return level;
     }
 
     @Override

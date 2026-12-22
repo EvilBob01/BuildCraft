@@ -98,7 +98,7 @@ public class StatementParameterDirection implements IStatementParameter {
     }
 
 //    @Override
-    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+    public void readFromNbt(CompoundTag nbt) {
         if (nbt.contains("direction")) {
             direction = Direction.values()[nbt.getByte("direction")];
         } else {
@@ -150,9 +150,9 @@ public class StatementParameterDirection implements IStatementParameter {
         IStatementParameter[] possible = new IStatementParameter[7];
         for (EnumPipePart part : EnumPipePart.VALUES) {
             if (part.face == direction) {
-                possible[part.get3DDataValue()] = this;
+                possible[part.getIndex()] = this;
             } else {
-                possible[part.get3DDataValue()] = new StatementParameterDirection(part.face);
+                possible[part.getIndex()] = new StatementParameterDirection(part.face);
             }
         }
         return possible;

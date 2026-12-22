@@ -76,7 +76,7 @@ public enum EnumPipePart implements StringRepresentable {
 
     public int getIndex() {
         if (face == null) return 6;
-        return face.getIndex();
+        return face.get3DDataValue();
     }
 
     @Override
@@ -116,7 +116,7 @@ public enum EnumPipePart implements StringRepresentable {
         }
         if (base instanceof StringTag) {
             StringTag nbtString = (StringTag) base;
-            String string = nbtString.getString();
+            String string = nbtString.getAsString();
             return nameMap.getOrDefault(string, CENTER);
         } else {
             byte ord = ((NumericTag) base).getAsByte();

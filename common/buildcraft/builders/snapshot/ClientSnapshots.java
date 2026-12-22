@@ -84,7 +84,7 @@ public enum ClientSnapshots {
             for (int z = 0; z < snapshot.size.getZ(); z++) {
                 for (int y = 0; y < snapshot.size.getY(); y++) {
                     for (int x = 0; x < snapshot.size.getX(); x++) {
-                        BlockPos pos = new BlockPos(x, y, z).add(FakeWorld.BLUEPRINT_OFFSET);
+                        BlockPos pos = new BlockPos(x, y, z).offset(FakeWorld.BLUEPRINT_OFFSET);
                         localBuffer.setTranslation(
                             -FakeWorld.BLUEPRINT_OFFSET.getX(),
                             -FakeWorld.BLUEPRINT_OFFSET.getY(),
@@ -149,7 +149,7 @@ public enum ClientSnapshots {
             for (int z = 0; z < snapshot.size.getZ(); z++) {
                 for (int y = 0; y < snapshot.size.getY(); y++) {
                     for (int x = 0; x < snapshot.size.getX(); x++) {
-                        BlockPos pos = new BlockPos(x, y, z).add(FakeWorld.BLUEPRINT_OFFSET);
+                        BlockPos pos = new BlockPos(x, y, z).offset(FakeWorld.BLUEPRINT_OFFSET);
                         GlStateManager.pushAttrib();
                         // noinspection ConstantConditions
                         TileEntityRendererDispatcher.instance.render(

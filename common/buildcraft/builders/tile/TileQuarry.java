@@ -661,8 +661,8 @@ public class TileQuarry extends TileBC_Neptune implements IDebuggable, IChunkLoa
     @Override
     public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
-        nbt.put("box", miningBox.saveAdditional());
-        nbt.put("frame", frameBox.saveAdditional());
+        nbt.put("box", miningBox.writeToNBT());
+        nbt.put("frame", frameBox.writeToNBT());
         if (boxIterator != null) {
             nbt.put("boxIterator", boxIterator.writeToNbt());
         }
@@ -690,7 +690,7 @@ public class TileQuarry extends TileBC_Neptune implements IDebuggable, IChunkLoa
         battery.deserializeNBT(nbt.getCompound("battery"));
         if (nbt.contains("currentTask")) {
             currentTask = EnumTaskType.values()[(int) nbt.getByte("currentTaskId")].supplier.apply(this);
-            currentTask.loadAdditional(nbt.getCompound("currentTaskData"));
+            currentTask.readFromNBT(nbt.getCompound("currentTaskData"));
         } else {
             currentTask = null;
         }
@@ -1002,13 +1002,13 @@ public class TileQuarry extends TileBC_Neptune implements IDebuggable, IChunkLoa
             }
             level.destroyBlockProgress(breakPos.hashCode(), breakPos, -1);
             Optional<List<ItemStack>> stacks = BlockUtil.breakBlockAndGetDrops(
-                (ServerLevel) world, breakPos, new ItemStack(Items.DIAMOND_PICKAXE), getOwner(), true
+                (ServerLevel) level, breakPos, new ItemStack(Items.DIAMOND_PICKAXE), getOwner(), true
             );
             if (stacks.isPresent()) {
                 // The drill pos will be null if we are making the frame: this is when we want to destroy the block, not
                 // drop its contents
                 if (drillPos != null) {
-                    stacks.get().forEach(stack -> InventoryUtil.addToBestAcceptor(level, pos, null, stack));
+                    stacks.get().forEach(stack -> InventoryUtil.addToBestAcceptor(level, worldPosition, null, stack));
                 }
             }
             check(breakPos);

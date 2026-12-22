@@ -99,7 +99,7 @@ public class TileLaser extends TileBC_Neptune implements ITickable, IDebuggable,
         }
         Direction face = state.getValue(BuildCraftProperties.BLOCK_FACING_6);
 
-        VolumeUtil.iterateCone(level, pos, face, TARGETING_RANGE, true, (w, s, p, visible) -> {
+        VolumeUtil.iterateCone(level, worldPosition, face, TARGETING_RANGE, true, (w, s, p, visible) -> {
             if (!visible) {
                 return;
             }

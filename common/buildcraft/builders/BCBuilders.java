@@ -34,12 +34,12 @@ public class BCBuilders {
         INSTANCE = this;
         RegistryConfig.useOtherModConfigFor(MODID, BCCore.MODID);
 
-        BCBuildersConfig.init();
+        BCBuildersConfig.preInit();
         BCBuildersRegistries.init(modEventBus);
         BCBuildersItems.init(modEventBus);
         BCBuildersBlocks.init(modEventBus);
-        BCBuildersStatements.init();
-        BCBuildersSchematics.init();
+        BCBuildersStatements.preInit();
+        BCBuildersSchematics.preInit();
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::loadComplete);

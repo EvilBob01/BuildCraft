@@ -77,11 +77,11 @@ public class TileReplacer extends TileBC_Neptune implements ITickable {
                 if (snapshot instanceof Blueprint) {
                     Blueprint blueprint = (Blueprint) snapshot;
                     try {
-                        ISchematicBlock from = SchematicBlockManager.loadAdditional(
+                        ISchematicBlock from = SchematicBlockManager.readFromNBT(
                             NBTUtilBC.getItemData(invSchematicFrom.getStackInSlot(0))
                                 .getCompound(ItemSchematicSingle.NBT_KEY)
                         );
-                        ISchematicBlock to = SchematicBlockManager.loadAdditional(
+                        ISchematicBlock to = SchematicBlockManager.readFromNBT(
                             NBTUtilBC.getItemData(invSchematicTo.getStackInSlot(0))
                                 .getCompound(ItemSchematicSingle.NBT_KEY)
                         );

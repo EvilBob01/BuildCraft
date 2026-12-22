@@ -261,7 +261,7 @@ public class TilePump extends TileMiner {
                     oilSpringPos = springPositions.get(0);
                     break;
                 default:
-                    springPositions.sort(Comparator.comparingDouble(pos::distanceSq));
+                    springPositions.sort(Comparator.comparingDouble(worldPosition::distanceSq));
                     oilSpringPos = springPositions.get(0);
             }
 
@@ -311,7 +311,7 @@ public class TilePump extends TileMiner {
         super.update();
 
         if (!level.isClientSide) {
-            FluidUtilBC.pushFluidAround(level, pos, tank);
+            FluidUtilBC.pushFluidAround(level, worldPosition, tank);
         }
     }
 

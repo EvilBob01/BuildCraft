@@ -41,7 +41,7 @@ public class BCCore {
         BCCoreConfig.init();
         BCCoreBlocks.init(modEventBus);
         BCCoreItems.init(modEventBus);
-        BCCoreStatements.init();
+        BCCoreStatements.preInit();
         BCCoreRecipes.init(modEventBus);
 
         modEventBus.addListener(this::commonSetup);

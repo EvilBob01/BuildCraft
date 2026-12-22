@@ -87,13 +87,14 @@ public class AddonFillerPlanner extends Addon implements ISingleAddon, IFillerSt
     }
 
     @Override
-    public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+    public CompoundTag writeToNBT(CompoundTag nbt) {
         nbt.put("patternStatement", patternStatement.writeToNbt());
         nbt.putBoolean("inverted", inverted);
+        return nbt;
     }
 
     @Override
-    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+    public void readFromNBT(CompoundTag nbt) {
         patternStatement.readFromNbt(nbt.getCompound("patternStatement"));
         inverted = nbt.getBoolean("inverted");
     }

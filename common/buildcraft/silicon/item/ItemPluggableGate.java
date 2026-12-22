@@ -55,7 +55,7 @@ public class ItemPluggableGate extends ItemBC_Neptune implements IItemPluggable 
     @Nonnull
     public ItemStack getStack(GateVariant variant) {
         ItemStack stack = new ItemStack(this);
-        NBTUtilBC.getItemData(stack).put("gate", variant.saveAdditional());
+        NBTUtilBC.getItemData(stack).put("gate", variant.writeToNBT());
         return stack;
     }
 

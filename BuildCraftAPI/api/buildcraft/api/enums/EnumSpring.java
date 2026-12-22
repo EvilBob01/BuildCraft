@@ -11,7 +11,7 @@ import net.minecraft.util.StringRepresentable;
 import buildcraft.api.properties.BuildCraftProperties;
 
 public enum EnumSpring implements StringRepresentable {
-    WATER(5, -1, Blocks.WATER.getDefaultState()),
+    WATER(5, -1, Blocks.WATER.defaultBlockState()),
     OIL(6000, 8, null); // Set in BuildCraftEnergy
 
     public static final EnumSpring[] VALUES = values();

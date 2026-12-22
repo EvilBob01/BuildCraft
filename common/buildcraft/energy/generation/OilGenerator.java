@@ -66,7 +66,7 @@ public class OilGenerator {
         int x = chunkX * 16 + 8;
         int z = chunkZ * 16 + 8;
         BlockPos min = new BlockPos(x, 0, z);
-        Box box = new Box(min, min.add(15, world.getHeight(), 15));
+        Box box = new Box(min, min.offset(15, world.getHeight(), 15));
 
         for (int cdx = -MAX_CHUNK_RADIUS; cdx <= MAX_CHUNK_RADIUS; cdx++) {
             for (int cdz = -MAX_CHUNK_RADIUS; cdz <= MAX_CHUNK_RADIUS; cdz++) {
@@ -254,7 +254,7 @@ public class OilGenerator {
 
     public static OilGenStructure createTube(BlockPos center, int length, int radius, Axis axis) {
         int valForAxis = VecUtil.getValue(center, axis);
-        BlockPos min = VecUtil.replaceValue(center.add(-radius, -radius, -radius), axis, valForAxis);
+        BlockPos min = VecUtil.replaceValue(center.offset(-radius, -radius, -radius), axis, valForAxis);
         BlockPos max = VecUtil.replaceValue(center.offset(radius, radius, radius), axis, valForAxis + length);
         double radiusSq = radius * radius;
         int toReplace = valForAxis;
@@ -263,14 +263,14 @@ public class OilGenerator {
     }
 
     public static OilGenStructure createSphere(BlockPos center, int radius) {
-        Box box = new Box(center.add(-radius, -radius, -radius), center.offset(radius, radius, radius));
+        Box box = new Box(center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius));
         double radiusSq = radius * radius + 0.01;
         Predicate<BlockPos> tester = p -> p.distSqr(center) <= radiusSq;
         return new GenByPredicate(box, ReplaceType.ALWAYS, tester);
     }
 
     public static OilGenStructure createTendril(BlockPos center, int lakeRadius, int radius, Random rand) {
-        BlockPos start = center.add(-radius, 0, -radius);
+        BlockPos start = center.offset(-radius, 0, -radius);
         int diameter = radius * 2 + 1;
         boolean[][] pattern = new boolean[diameter][diameter];
 

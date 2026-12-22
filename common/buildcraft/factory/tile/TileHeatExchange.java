@@ -450,8 +450,8 @@ public class TileHeatExchange extends TileBC_Neptune implements IDebuggable {
 
         ExchangeSection(TileHeatExchange tile, CompoundTag nbt) {
             this(tile);
-            tankInput.loadAdditional(nbt.getCompound("input"));
-            tankOutput.loadAdditional(nbt.getCompound("output"));
+            tankInput.readFromNBT(nbt.getCompound("input"));
+            tankOutput.readFromNBT(nbt.getCompound("output"));
         }
 
         FluidSmoother createFluidSmoother(Tank tank, int netId) {
@@ -476,12 +476,12 @@ public class TileHeatExchange extends TileBC_Neptune implements IDebuggable {
                 if (id == NET_ID_CHANGE_SECTION) {
                     readPayload(NET_ID_TANK_IN, buffer, side, ctx);
                     readPayload(NET_ID_TANK_OUT, buffer, side, ctx);
-                    smoothedTankInput.resetSmoothing(getTile().world);
-                    smoothedTankOutput.resetSmoothing(getTile().world);
+                    smoothedTankInput.resetSmoothing(getTile().level);
+                    smoothedTankOutput.resetSmoothing(getTile().level);
                 } else if (id == NET_ID_TANK_IN) {
-                    smoothedTankInput.handleMessage(getTile().world, buffer);
+                    smoothedTankInput.handleMessage(getTile().level, buffer);
                 } else if (id == NET_ID_TANK_OUT) {
-                    smoothedTankOutput.handleMessage(getTile().world, buffer);
+                    smoothedTankOutput.handleMessage(getTile().level, buffer);
                 }
             } else if (side == Dist.DEDICATED_SERVER) {
 

@@ -189,7 +189,7 @@ public class TileElectronicLibrary extends TileBC_Neptune implements ITickable {
                         snapshot.key = new Snapshot.Key(snapshot.key, header);
                         buffer.writeBoolean(true);
                         NbtSquisher.squish(
-                            Snapshot.saveAdditional(snapshot),
+                            Snapshot.writeToNBT(snapshot),
                             NbtSquishConstants.BUILDCRAFT_V1_COMPRESSED,
                             buffer
                         );
@@ -219,7 +219,7 @@ public class TileElectronicLibrary extends TileBC_Neptune implements ITickable {
             }
             if (id == NET_DOWN) {
                 if (buffer.readBoolean()) {
-                    Snapshot snapshot = Snapshot.loadAdditional(NbtSquisher.expand(buffer));
+                    Snapshot snapshot = Snapshot.readFromNBT(NbtSquisher.expand(buffer));
                     snapshot.computeKey();
                     GlobalSavedDataSnapshots.get(level).addSnapshot(snapshot);
                 }
@@ -264,7 +264,7 @@ public class TileElectronicLibrary extends TileBC_Neptune implements ITickable {
                             }
                         }) {
                             NbtSquisher.squish(
-                                Snapshot.saveAdditional(snapshot),
+                                Snapshot.writeToNBT(snapshot),
                                 NbtSquishConstants.BUILDCRAFT_V1_COMPRESSED,
                                 outputStream
                             );
@@ -282,7 +282,7 @@ public class TileElectronicLibrary extends TileBC_Neptune implements ITickable {
                 upSnapshotsParts.computeIfAbsent(pair, localPair -> new ArrayList<>()).add(buffer.readByteArray());
                 if (last && upSnapshotsParts.containsKey(pair)) {
                     try {
-                        Snapshot snapshot = Snapshot.loadAdditional(
+                        Snapshot snapshot = Snapshot.readFromNBT(
                             NbtSquisher.expand(
                                 Bytes.concat(
                                     upSnapshotsParts.get(pair)

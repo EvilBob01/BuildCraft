@@ -130,7 +130,7 @@ public class Box implements IBox {
     }
 
     public void initializeCenter(BlockPos center, Vec3i size) {
-        extendToEncompassBoth(center.subtract(size), center.add(size));
+        extendToEncompassBoth(center.subtract(size), center.offset(size));
     }
 
     public List<BlockPos> getBlocksInArea() {
@@ -152,7 +152,7 @@ public class Box implements IBox {
         if (!isInitialized()) return this;
         Vec3i am = new BlockPos(amount, amount, amount);
         setMin(min().subtract(am));
-        setMax(max().add(am));
+        setMax(max().offset(am));
         return this;
     }
 
@@ -187,7 +187,7 @@ public class Box implements IBox {
     @Override
     public BlockPos size() {
         if (!isInitialized()) return BlockPos.ZERO;
-        return max.subtract(min).add(VecUtil.POS_ONE);
+        return max.subtract(min).offset(VecUtil.POS_ONE);
     }
 
     public BlockPos center() {
@@ -214,7 +214,7 @@ public class Box implements IBox {
     /** IMPORTANT: Use {@link #contains(Vec3)}instead of the returned {@link AABB#contains(Vec3)} as the
      * logic is different! */
     public AABB getBoundingBox() {
-        return new AABB(min, max.add(VecUtil.POS_ONE));
+        return new AABB(min, max.offset(VecUtil.POS_ONE));
     }
 
     public Box extendToEncompass(Vec3 toBeContained) {

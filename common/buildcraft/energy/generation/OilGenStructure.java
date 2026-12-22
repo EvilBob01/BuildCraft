@@ -114,8 +114,8 @@ public abstract class OilGenStructure {
         }
 
         public static FlatPattern create(BlockPos start, ReplaceType replaceType, boolean[][] pattern, int depth) {
-            BlockPos min = start.add(0, 1 - depth, 0);
-            BlockPos max = start.add(pattern.length - 1, 0, pattern.length == 0 ? 0 : pattern[0].length - 1);
+            BlockPos min = start.offset(0, 1 - depth, 0);
+            BlockPos max = start.offset(pattern.length - 1, 0, pattern.length == 0 ? 0 : pattern[0].length - 1);
             Box box = new Box(min, max);
             return new FlatPattern(box, replaceType, pattern, depth);
         }
@@ -159,7 +159,7 @@ public abstract class OilGenStructure {
         public static PatternTerrainHeight create(BlockPos start, ReplaceType replaceType, boolean[][] pattern,
             int depth) {
             BlockPos min = VecUtil.replaceValue(start, Axis.Y, 1);
-            BlockPos max = min.add(pattern.length - 1, 255, pattern.length == 0 ? 0 : pattern[0].length - 1);
+            BlockPos max = min.offset(pattern.length - 1, 255, pattern.length == 0 ? 0 : pattern[0].length - 1);
             Box box = new Box(min, max);
             return new PatternTerrainHeight(box, replaceType, pattern, depth);
         }

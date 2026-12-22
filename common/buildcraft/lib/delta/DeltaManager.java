@@ -91,10 +91,10 @@ public class DeltaManager {
         }
     }
 
-    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+    public void readFromNBT(CompoundTag nbt) {
         for (List<DeltaInt> innerList : deltas.values()) {
             for (DeltaInt delta : innerList) {
-                delta.loadAdditional(nbt.getCompound(delta.name));
+                delta.readFromNBT(nbt.getCompound(delta.name));
             }
         }
     }
@@ -103,7 +103,7 @@ public class DeltaManager {
         CompoundTag nbt = new CompoundTag();
         for (List<DeltaInt> innerList : deltas.values()) {
             for (DeltaInt delta : innerList) {
-                nbt.put(delta.name, delta.saveAdditional());
+                nbt.put(delta.name, delta.writeToNBT());
             }
         }
         return nbt;

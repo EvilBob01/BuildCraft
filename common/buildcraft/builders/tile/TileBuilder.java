@@ -182,7 +182,7 @@ public class TileBuilder extends TileBC_Neptune
         if (snapshot != null && getCurrentBasePos() != null) {
             snapshotType = snapshot.getType();
             if (canGetFacing) {
-                rotation = Arrays.stream(Rotation.values()).filter(r -> r.rotate(snapshot.facing) == world
+                rotation = Arrays.stream(Rotation.values()).filter(r -> r.rotate(snapshot.facing) == level
                     .getBlockState(worldPosition).getValue(BlockBCBase_Neptune.PROP_FACING)).findFirst().orElse(null);
             }
             if (snapshot.getType() == EnumSnapshotType.TEMPLATE) {
@@ -418,7 +418,7 @@ public class TileBuilder extends TileBC_Neptune
 
     @Override
     public Level getWorldBC() {
-        return world;
+        return level;
     }
 
     @Override
@@ -428,7 +428,7 @@ public class TileBuilder extends TileBC_Neptune
 
     @Override
     public BlockPos getBuilderPos() {
-        return pos;
+        return worldPosition;
     }
 
     @Override

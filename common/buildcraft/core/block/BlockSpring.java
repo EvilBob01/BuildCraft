@@ -32,7 +32,7 @@ public class BlockSpring extends BlockBCBase_Neptune {
     public BlockSpring(String id) {
         // Block properties (indestructible, sound, random ticks) are set at registration via BlockBehaviour.Properties
         super(BlockBehaviour.Properties.of().strength(-1f, 3600000f), id);
-        setDefaultState(getDefaultState().setValue(SPRING_TYPE, EnumSpring.WATER));
+        registerDefaultState(defaultBlockState().setValue(SPRING_TYPE, EnumSpring.WATER));
     }
 
     @Override

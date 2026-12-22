@@ -201,7 +201,7 @@ public class TankManager extends ForwardingList<Tank> implements IFluidHandlerAd
     @Override
     public void deserializeNBT(CompoundTag nbt) {
         for (Tank t : tanks) {
-            t.loadAdditional(nbt.getCompound(t.getTankName()));
+            t.readFromNBT(nbt.getCompound(t.getTankName()));
         }
     }
 

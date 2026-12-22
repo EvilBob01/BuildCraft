@@ -398,9 +398,9 @@ public class BlockPipeHolder extends BlockBCTile_Neptune implements ICustomPaint
             aabb = wireBetween.boundingBox;
         }
         if (part >= 1 + 6 + 6) {
-            return aabb.offset(pos);
+            return aabb.move(pos);
         } else {
-            return (aabb == FULL_BLOCK_AABB ? aabb : aabb.grow(1 / 32.0)).offset(pos);
+            return (aabb == FULL_BLOCK_AABB ? aabb : aabb.grow(1 / 32.0)).move(pos);
         }
     }
 

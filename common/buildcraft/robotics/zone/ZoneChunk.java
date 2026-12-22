@@ -85,7 +85,7 @@ public class ZoneChunk {
         }
     }
 
-    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+    public void readFromNBT(CompoundTag nbt) {
         fullSet = nbt.getBoolean("fullSet");
 
         if (nbt.contains("bits")) {

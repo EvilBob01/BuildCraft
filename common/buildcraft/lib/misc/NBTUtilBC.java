@@ -132,7 +132,7 @@ public final class NBTUtilBC {
         }
         switch (base.getId()) {
             case Tag.TAG_INT_ARRAY: {
-                int[] array = ((IntArrayTag) base).getIntArray();
+                int[] array = ((IntArrayTag) base).getAsIntArray();
                 if (array.length == 3){
                     return new BlockPos(array[0], array[1], array[2]);
                 }
@@ -194,7 +194,7 @@ public final class NBTUtilBC {
 
     public static <E extends Enum<E>> E readEnum(Tag nbt, Class<E> clazz) {
         if (nbt instanceof StringTag) {
-            String value = ((StringTag) nbt).getString();
+            String value = ((StringTag) nbt).getAsString();
             if (NULL_ENUM_STRING.equals(value)) {
                 return null;
             }
@@ -206,7 +206,7 @@ public final class NBTUtilBC {
                 return null;
             }
         } else if (nbt instanceof ByteTag) {
-            byte value = ((ByteTag) nbt).getByte();
+            byte value = ((ByteTag) nbt).getAsByte();
             if (value < 0 || value >= clazz.getEnumConstants().length) {
                 return null;
             } else {
@@ -266,9 +266,9 @@ public final class NBTUtilBC {
         if (constants == null) throw new IllegalArgumentException("Not an enum type " + clazz);
         byte[] bytes;
         if (tag instanceof ByteTag) {
-            bytes = new byte[] { ((ByteTag) tag).getByte() };
+            bytes = new byte[] { ((ByteTag) tag).getAsByte() };
         } else if (tag instanceof ByteArrayTag) {
-            bytes = ((ByteArrayTag) tag).getByteArray();
+            bytes = ((ByteArrayTag) tag).getAsByteArray();
         } else {
             bytes = new byte[] {};
             BCLog.logger.warn("[lib.nbt] Tried to read an enum set from " + tag);

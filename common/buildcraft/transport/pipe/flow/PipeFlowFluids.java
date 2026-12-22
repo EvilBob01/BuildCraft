@@ -117,7 +117,7 @@ public class PipeFlowFluids extends PipeFlow implements IFlowFluid, IDebuggable 
         }
 
         for (EnumPipePart part : EnumPipePart.VALUES) {
-            int direction = part.get3DDataValue();
+            int direction = part.getIndex();
             if (nbt.contains("tank[" + direction + "]")) {
                 CompoundTag compound = nbt.getCompound("tank[" + direction + "]");
                 if (compound.contains("FluidType")) {
@@ -145,7 +145,7 @@ public class PipeFlowFluids extends PipeFlow implements IFlowFluid, IDebuggable 
             nbt.put("fluid", fluidTag);
 
             for (EnumPipePart part : EnumPipePart.VALUES) {
-                int direction = part.get3DDataValue();
+                int direction = part.getIndex();
                 CompoundTag subTag = new CompoundTag();
                 sections.get(part).writeToNbt(subTag);
                 nbt.put("tank[" + direction + "]", subTag);
@@ -265,7 +265,7 @@ public class PipeFlowFluids extends PipeFlow implements IFlowFluid, IDebuggable 
         }
         Section section = sections.get(EnumPipePart.fromFacing(from));
         Section middle = sections.get(EnumPipePart.CENTER);
-        millibuckets = Math.min(millibuckets, capacity * 2 - section.getAmount() - middle.amount);
+        millibuckets = Math.min(millibuckets, capacity * 2 - section.amount - middle.amount);
         if (millibuckets <= 0) {
             return FAILED_EXTRACT;
         }
@@ -347,15 +347,15 @@ public class PipeFlowFluids extends PipeFlow implements IFlowFluid, IDebuggable 
             return null;
         }
         Section s = sections.get(EnumPipePart.fromFacing(section));
-        if (s.getAmount() < min) {
+        if (s.amount < min) {
             return null;
         }
-        int amount = MathUtil.clamp(s.getAmount(), min, max);
+        int amount = MathUtil.clamp(s.amount, min, max);
         FluidStack fluid = new FluidStack(currentFluid, amount);
         if (!simulate) {
-            s.getAmount() -= amount;
+            s.amount -= amount;
             s.drainInternal(amount, false);
-            if (s.getAmount() == 0) {
+            if (s.amount == 0) {
                 boolean isEmpty = true;
                 for (Section s2 : sections.values()) {
                     isEmpty &= s2.amount == 0;
@@ -383,7 +383,7 @@ public class PipeFlowFluids extends PipeFlow implements IFlowFluid, IDebuggable 
                 continue;
             }
             StringBuilder line = new StringBuilder(" - " + LocaleUtil.localizeFacing(part.face) + " = ");
-            int amount = isRemote ? section.target : section.getAmount();
+            int amount = isRemote ? section.target : section.amount;
             line.append(amount > 0 ? ChatFormatting.GREEN : "");
             line.append(amount).append("").append(ChatFormatting.RESET).append("mB");
             line.append(" ").append(section.getCurrentDirection()).append(" (").append(section.ticksInDirection).append(
@@ -428,7 +428,7 @@ public class PipeFlowFluids extends PipeFlow implements IFlowFluid, IDebuggable 
         double[] arr = new double[7];
         for (EnumPipePart part : EnumPipePart.VALUES) {
             Section s = sections.get(part);
-            arr[part.get3DDataValue()] = s.clientAmountLast * (1 - partialTicks) + s.clientAmountThis * (partialTicks);
+            arr[part.getIndex()] = s.clientAmountLast * (1 - partialTicks) + s.clientAmountThis * (partialTicks);
         }
         return arr;
     }
@@ -439,7 +439,7 @@ public class PipeFlowFluids extends PipeFlow implements IFlowFluid, IDebuggable 
         for (EnumPipePart part : EnumPipePart.VALUES) {
             Section s = sections.get(part);
             if (s.offsetLast != null & s.offsetThis != null) {
-                arr[part.get3DDataValue()] = s.offsetLast.scale(1 - partialTicks).add(s.offsetThis.scale(partialTicks));
+                arr[part.getIndex()] = s.offsetLast.scale(1 - partialTicks).add(s.offsetThis.scale(partialTicks));
             }
         }
         return arr;
@@ -481,7 +481,7 @@ public class PipeFlowFluids extends PipeFlow implements IFlowFluid, IDebuggable 
                 Section section = sections.get(part);
                 section.currentTime = (section.currentTime + 1) % currentDelay;
                 section.advanceForMovement();
-                totalFluid += section.getAmount();
+                totalFluid += section.amount;
                 if (section.getCurrentDirection().canOutput()) {
                     canOutput = true;
                 }
@@ -516,7 +516,7 @@ public class PipeFlowFluids extends PipeFlow implements IFlowFluid, IDebuggable 
 
         for (EnumPipePart part : EnumPipePart.VALUES) {
             Section section = sections.get(part);
-            if (section.getAmount() != section.lastSentAmount) {
+            if (section.amount != section.lastSentAmount) {
                 send = true;
                 break;
             } else {
@@ -639,10 +639,10 @@ public class PipeFlowFluids extends PipeFlow implements IFlowFluid, IDebuggable 
         int[] inputPerTick = new int[6];
         for (EnumPipePart part : faces) {
             Section section = sections.get(part);
-            inputPerTick[part.get3DDataValue()] = 0;
+            inputPerTick[part.getIndex()] = 0;
             if (section.getCurrentDirection().canInput()) {
-                inputPerTick[part.get3DDataValue()] = section.drainInternal(flowRate, false);
-                if (inputPerTick[part.get3DDataValue()] > 0) {
+                inputPerTick[part.getIndex()] = section.drainInternal(flowRate, false);
+                if (inputPerTick[part.getIndex()] > 0) {
                     transferInCount++;
                 }
             }
@@ -663,7 +663,7 @@ public class PipeFlowFluids extends PipeFlow implements IFlowFluid, IDebuggable 
         for (EnumPipePart part : EnumPipePart.FACES) {
             Section section = sections.get(part);
             // Move liquid from input sides to the centre
-            int i = part.get3DDataValue();
+            int i = part.getIndex();
             if (inputPerTick[i] > 0) {
                 int amountToDrain = (int) (inputPerTick[i] * min);
                 if (amountToDrain < 1) {
@@ -688,7 +688,7 @@ public class PipeFlowFluids extends PipeFlow implements IFlowFluid, IDebuggable 
 
         for (EnumPipePart part : EnumPipePart.FACES) {
             Section section = sections.get(part);
-            int i = part.get3DDataValue();
+            int i = part.getIndex();
             int leaving = fluidLeavingSide[i];
             if (leaving > 0) {
                 int actuallyDrained = section.drainInternal(leaving, true);
@@ -728,13 +728,13 @@ public class PipeFlowFluids extends PipeFlow implements IFlowFluid, IDebuggable 
                 for (EnumPipePart part : EnumPipePart.VALUES) {
                     Section section = sections.get(part);
                     if (full) {
-                        buffer.writeShort(section.getAmount());
-                    } else if (section.getAmount() == section.lastSentAmount) {
+                        buffer.writeShort(section.amount);
+                    } else if (section.amount == section.lastSentAmount) {
                         buffer.writeBoolean(false);
                     } else {
                         buffer.writeBoolean(true);
-                        buffer.writeShort(section.getAmount());
-                        section.lastSentAmount = section.getAmount();
+                        buffer.writeShort(section.amount);
+                        section.lastSentAmount = section.amount;
                     }
                     Dir should = Dir.get(section.ticksInDirection);
                     buffer.writeEnumValue(should); // This writes out 2 bits so don't bother with a boolean flag

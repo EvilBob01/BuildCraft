@@ -152,7 +152,7 @@ public class TileZonePlanner extends TileBC_Neptune implements ITickable, IDebug
         for (int i = 0; i < layers.length; i++) {
             ZonePlan layer = layers[i];
             CompoundTag layerCompound = new CompoundTag();
-            layer.saveAdditional(layerCompound);
+            layer.writeToNBT(layerCompound);
             nbt.put("layer_" + i, layerCompound);
         }
     }
@@ -162,7 +162,7 @@ public class TileZonePlanner extends TileBC_Neptune implements ITickable, IDebug
         super.loadAdditional(nbt, registries);
         for (int i = 0; i < layers.length; i++) {
             ZonePlan layer = layers[i];
-            layer.loadAdditional(nbt.getCompound("layer_" + i));
+            layer.readFromNBT(nbt.getCompound("layer_" + i));
         }
     }
 
@@ -204,7 +204,7 @@ public class TileZonePlanner extends TileBC_Neptune implements ITickable, IDebug
                 }
 
                 ZonePlan zonePlan = new ZonePlan();
-                zonePlan.loadAdditional(mapLocTag);
+                zonePlan.readFromNBT(mapLocTag);
                 layers[BCCoreItems.paintbrush.getBrushFromStack(invInputPaintbrush.getStackInSlot(0)).colour.getId()] = zonePlan.getWithOffset(-worldPosition.getX(), -worldPosition.getZ());
                 invInputMapLocation.setStackInSlot(0, StackUtil.EMPTY);
                 invInputResult.setStackInSlot(0, new ItemStack(BCCoreItems.mapLocation));

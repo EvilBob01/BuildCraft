@@ -33,16 +33,16 @@ public class MessageSnapshotResponse implements IMessage {
     @Override
     public void toBytes(ByteBuf buf) {
 
-//        byte[] bytes = NbtSquisher.squishBuildCraftV1(Snapshot.saveAdditional(snapshot));
+//        byte[] bytes = NbtSquisher.squishBuildCraftV1(Snapshot.writeToNBT(snapshot));
 //        buf.writeInt(bytes.length);
 //        buf.writeBytes(bytes);
 //        try {
-//            CompressedStreamTools.write(Snapshot.saveAdditional(snapshot), new ByteBufOutputStream(buf));
+//            CompressedStreamTools.write(Snapshot.writeToNBT(snapshot), new ByteBufOutputStream(buf));
 //        } catch (IOException e) {
 //            throw new RuntimeException(e);
 //        }
         try {
-            NbtIo.writeCompressed(Snapshot.saveAdditional(snapshot), new ByteBufOutputStream(buf));
+            NbtIo.writeCompressed(Snapshot.writeToNBT(snapshot), new ByteBufOutputStream(buf));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -52,7 +52,7 @@ public class MessageSnapshotResponse implements IMessage {
     public void fromBytes(ByteBuf buf) {
         try {
             snapshot = Snapshot
-                .loadAdditional(NbtIo.readCompressed(new ByteBufInputStream(buf), NbtAccounter.unlimitedHeap()));
+                .readFromNBT(NbtIo.readCompressed(new ByteBufInputStream(buf), NbtAccounter.unlimitedHeap()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

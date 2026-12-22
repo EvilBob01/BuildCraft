@@ -84,7 +84,7 @@ public class Blueprint extends Snapshot {
             // (Although this needs to add a "pass-through" ISchematicBlock that will store the
             // invalid CompoundTag and show up in the tooltip as an error, so that we can migrate
             // schematics through mod additions/deletions)
-            palette.add(SchematicBlockManager.loadAdditional(schematicBlockTag));
+            palette.add(SchematicBlockManager.readFromNBT(schematicBlockTag));
         }
         data = new int[Snapshot.getDataSize(size)];
         ListTag serializedDataList = nbt.contains("data", Tag.TAG_LIST)
@@ -117,7 +117,7 @@ public class Blueprint extends Snapshot {
         }
         for (CompoundTag schematicEntityTag :
             NBTUtilBC.readCompoundList(nbt.get("entities")).collect(Collectors.toList())) {
-            entities.add(SchematicEntityManager.loadAdditional(schematicEntityTag));
+            entities.add(SchematicEntityManager.readFromNBT(schematicEntityTag));
         }
     }
 

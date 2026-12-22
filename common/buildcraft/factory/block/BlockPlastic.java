@@ -18,7 +18,7 @@ import buildcraft.lib.block.BlockBCBase_Neptune;
 public class BlockPlastic extends BlockBCBase_Neptune {
     public BlockPlastic(String id) {
         super(Block.Properties.of(), id);
-        setDefaultState(getDefaultState().setValue(BuildCraftProperties.BLOCK_COLOR, DyeColor.WHITE));
+        registerDefaultState(defaultBlockState().setValue(BuildCraftProperties.BLOCK_COLOR, DyeColor.WHITE));
     }
 
     @Override

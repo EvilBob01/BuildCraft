@@ -325,7 +325,7 @@ public abstract class Snapshot {
 
         protected BuildingInfo(BlockPos basePos, Rotation rotation) {
             this.basePos = basePos;
-            this.offsetPos = basePos.add(offset.rotate(rotation));
+            this.offsetPos = basePos.offset(offset.rotate(rotation));
             this.rotation = rotation;
             this.box.extendToEncompass(toWorld(BlockPos.ZERO));
             this.box.extendToEncompass(toWorld(size.subtract(VecUtil.POS_ONE)));
@@ -334,7 +334,7 @@ public abstract class Snapshot {
         public BlockPos toWorld(BlockPos blockPos) {
             return blockPos
                 .rotate(rotation)
-                .add(offsetPos);
+                .offset(offsetPos);
         }
 
         public BlockPos fromWorld(BlockPos blockPos) {

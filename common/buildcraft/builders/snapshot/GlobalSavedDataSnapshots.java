@@ -84,7 +84,7 @@ public class GlobalSavedDataSnapshots {
                 if (snapshotFile.getName().startsWith(key.toString()) &&
                     snapshotFile.getName().endsWith(SNAPSHOT_FILE_EXTENSION)) {
                     try (FileInputStream fileInputStream = new FileInputStream(snapshotFile)) {
-                        Snapshot snapshot = Snapshot.loadAdditional(NbtSquisher.expand(fileInputStream));
+                        Snapshot snapshot = Snapshot.readFromNBT(NbtSquisher.expand(fileInputStream));
                         if (Objects.equals(snapshot.key, key)) {
                             return Pair.of(snapshot, snapshotFile);
                         }
@@ -104,7 +104,7 @@ public class GlobalSavedDataSnapshots {
             for (File snapshotFile : files) {
                 if (snapshotFile.getName().endsWith(SNAPSHOT_FILE_EXTENSION)) {
                     try (FileInputStream fileInputStream = new FileInputStream(snapshotFile)) {
-                        Snapshot snapshot = Snapshot.loadAdditional(NbtSquisher.expand(fileInputStream));
+                        Snapshot snapshot = Snapshot.readFromNBT(NbtSquisher.expand(fileInputStream));
                         if (snapshotFile.getName().startsWith(snapshot.key.toString())) {
                             listBuilder.add(snapshot.key);
                         }
@@ -124,7 +124,7 @@ public class GlobalSavedDataSnapshots {
         );
         if (!snapshotFile.exists()) {
             try (FileOutputStream fileOutputStream = new FileOutputStream(snapshotFile)) {
-                NbtSquisher.squishVanilla(Snapshot.saveAdditional(snapshot), fileOutputStream);
+                NbtSquisher.squishVanilla(Snapshot.writeToNBT(snapshot), fileOutputStream);
             } catch (IOException e) {
                 new IOException("Failed to write the snapshot file: " + snapshotFile, e).printStackTrace();
             }

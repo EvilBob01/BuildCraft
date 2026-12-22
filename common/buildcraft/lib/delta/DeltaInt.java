@@ -150,7 +150,7 @@ public class DeltaInt {
         manager.sendDeltaMessage(EnumDeltaMessage.SET_VALUE, this, (buffer) -> buffer.writeInt(value));
     }
 
-    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+    public void readFromNBT(CompoundTag nbt) {
         tick = nbt.getLong("tick");
         staticStartValue = nbt.getInt("static-start");
         staticEndValue = nbt.getInt("static-end");

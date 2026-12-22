@@ -158,7 +158,7 @@ public class GateLogic implements IGate, IWireEmitter, IRedstoneStatementContain
 
     public CompoundTag writeToNbt() {
         CompoundTag nbt = new CompoundTag();
-        nbt.put("variant", variant.saveAdditional());
+        nbt.put("variant", variant.writeToNBT());
 
         short c = 0;
         for (int i = 0; i < connections.length; i++) {

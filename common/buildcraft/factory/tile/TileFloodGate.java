@@ -256,7 +256,7 @@ public class TileFloodGate extends TileBC_Neptune implements ITickable, IDebugga
             }
         } else if (open instanceof ByteArrayTag) {
             // Legacy: 7.99.7 and before
-            byte[] bytes = ((ByteArrayTag) open).getByteArray();
+            byte[] bytes = ((ByteArrayTag) open).getAsByteArray();
             BitSet bitSet = BitSet.valueOf(bytes);
             for (Direction face : Direction.values()) {
                 if (bitSet.get(face.get3DDataValue())) {

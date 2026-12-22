@@ -160,7 +160,7 @@ public class TileTank extends TileBC_Neptune implements ITickable, IDebuggable, 
         float hitZ) {
         int amountBefore = tank.getFluidAmount();
         isPlayerInteracting = true;
-        boolean didChange = FluidUtilBC.onTankActivated(player, pos, hand, this);
+        boolean didChange = FluidUtilBC.onTankActivated(player, worldPosition, hand, this);
         isPlayerInteracting = false;
         if (didChange && !player.level().isClientSide && amountBefore < tank.getFluidAmount()) {
             AdvancementUtil.unlockAdvancement(player, ADVANCEMENT_STORE_FLUIDS);

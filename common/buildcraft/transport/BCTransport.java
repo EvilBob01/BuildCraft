@@ -50,12 +50,12 @@ public class BCTransport {
         tabPlugs = CreativeTabManager.createTab("buildcraft.plugs");
 
         BCTransportRegistries.init(modEventBus);
-        BCTransportConfig.init();
+        BCTransportConfig.preInit();
         BCTransportBlocks.init(modEventBus);
         BCTransportPipes.init(modEventBus);
         BCTransportPlugs.init(modEventBus);
         BCTransportItems.init(modEventBus);
-        BCTransportStatements.init();
+        BCTransportStatements.preInit();
 
         BCTransportConfig.reloadConfig(EnumRestartRequirement.GAME);
 

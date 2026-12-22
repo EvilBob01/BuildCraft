@@ -110,11 +110,11 @@ public enum PipeFlowRendererFluids implements IPipeFlowRenderer<PipeFlowFluids> 
                 }
             }
 
-            double amount = amounts[EnumPipePart.CENTER.get3DDataValue()];
+            double amount = amounts[EnumPipePart.CENTER.getIndex()];
 
             double horizPos = 0.26;
 
-            Vec3 offset = offsets[EnumPipePart.CENTER.get3DDataValue()];
+            Vec3 offset = offsets[EnumPipePart.CENTER.getIndex()];
             if (offset == null) offset = Vec3.ZERO;
             fluidBuffer.setTranslation(x - offset.x, y - offset.y, z - offset.z);
 

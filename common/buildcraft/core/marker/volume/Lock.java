@@ -63,7 +63,7 @@ public class Lock {
         return nbt;
     }
 
-    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+    public void readFromNBT(CompoundTag nbt) {
         CompoundTag causeTag = nbt.getCompound("cause");
         cause = NBTUtilBC.readEnum(causeTag.get("type"), Cause.EnumCause.class).supplier.get();
         cause.loadAdditional(causeTag.getCompound("data"));

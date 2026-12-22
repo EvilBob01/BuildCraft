@@ -30,7 +30,7 @@ public class BlockArchitectTable extends BlockBCTile_Neptune implements IBlockWi
 
     public BlockArchitectTable(BlockBehaviour.Properties props, String id) {
         super(props, id);
-        setDefaultState(getDefaultState().setValue(PROP_VALID, Boolean.TRUE));
+        registerDefaultState(defaultBlockState().setValue(PROP_VALID, Boolean.TRUE));
     }
 
     @Override

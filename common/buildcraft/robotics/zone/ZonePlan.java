@@ -118,7 +118,7 @@ public class ZonePlan implements IZone {
                         chunkMapping.entrySet().stream()
                                 .map(entry -> {
                                     CompoundTag zoneChunkTag = new CompoundTag();
-                                    entry.getValue().saveAdditional(zoneChunkTag);
+                                    entry.getValue().writeToNBT(zoneChunkTag);
                                     zoneChunkTag.putInt("chunkX", entry.getKey().x);
                                     zoneChunkTag.putInt("chunkZ", entry.getKey().z);
                                     return zoneChunkTag;
@@ -127,11 +127,11 @@ public class ZonePlan implements IZone {
         );
     }
 
-    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
+    public void readFromNBT(CompoundTag nbt) {
         NBTUtilBC.readCompoundList(nbt.get("chunkMapping"))
                 .forEach(zoneChunkTag -> {
                     ZoneChunk chunk = new ZoneChunk();
-                    chunk.loadAdditional(zoneChunkTag);
+                    chunk.readFromNBT(zoneChunkTag);
                     chunkMapping.put(
                             new ChunkPos(
                                     zoneChunkTag.getInt("chunkX"),

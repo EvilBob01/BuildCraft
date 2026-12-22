@@ -152,8 +152,8 @@ public class NbtPath {
             } catch (NumberFormatException e) {
                 return NBTUtilBC.NBT_NULL;
             }
-            if (key >= 0 && key < tag.getIntArray().length) {
-                return IntTag.valueOf(tag.getIntArray()[key]);
+            if (key >= 0 && key < tag.getAsIntArray().length) {
+                return IntTag.valueOf(tag.getAsIntArray()[key]);
             } else {
                 return NBTUtilBC.NBT_NULL;
             }

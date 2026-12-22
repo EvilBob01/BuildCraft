@@ -72,7 +72,7 @@ public class VolumeBox {
             try {
                 Addon addon = addonClass.newInstance();
                 addon.volumeBox = this;
-                addon.loadAdditional(addonsEntryTag.getCompound("addonData"));
+                addon.readFromNBT(addonsEntryTag.getCompound("addonData"));
                 EnumAddonSlot slot = NBTUtilBC.readEnum(addonsEntryTag.get("slot"), EnumAddonSlot.class);
                 addons.put(slot, addon);
                 addon.postReadFromNbt();
@@ -82,7 +82,7 @@ public class VolumeBox {
         });
         NBTUtilBC.readCompoundList(nbt.get("locks")).map(lockTag -> {
             Lock lock = new Lock();
-            lock.loadAdditional(lockTag);
+            lock.readFromNBT(lockTag);
             return lock;
         }).forEach(locks::add);
     }
@@ -170,7 +170,7 @@ public class VolumeBox {
     public CompoundTag writeToNBT() {
         CompoundTag nbt = new CompoundTag();
         nbt.putUUID("id", id);
-        nbt.put("box", this.box.saveAdditional());
+        nbt.put("box", this.box.writeToNBT());
         if (player != null) {
             nbt.put("player", NbtUtils.createUUIDTag(player));
         }
@@ -197,7 +197,7 @@ public class VolumeBox {
                         "addonClass",
                         AddonsRegistry.INSTANCE.getNameByClass(entry.getValue().getClass()).toString()
                     );
-                    addonsEntryTag.put("addonData", entry.getValue().saveAdditional(new CompoundTag()));
+                    addonsEntryTag.put("addonData", entry.getValue().writeToNBT(new CompoundTag()));
                     return addonsEntryTag;
                 })
             ));

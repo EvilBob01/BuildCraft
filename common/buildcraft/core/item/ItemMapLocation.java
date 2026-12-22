@@ -312,7 +312,7 @@ public class ItemMapLocation extends ItemBC_Neptune implements IMapLocation {
         switch (type) {
             case ZONE: {
                 ZonePlan plan = new ZonePlan();
-                plan.loadAdditional(cpt);
+                plan.readFromNBT(cpt);
                 return plan;
             }
             case AREA: {
@@ -359,7 +359,7 @@ public class ItemMapLocation extends ItemBC_Neptune implements IMapLocation {
     public static void setZone(@Nonnull ItemStack item, ZonePlan plan) {
         CompoundTag cpt = NBTUtilBC.getItemData(item);
         MapLocationType.ZONE.setToStack(item);
-        plan.saveAdditional(cpt);
+        plan.writeToNBT(cpt);
     }
 
     @Override

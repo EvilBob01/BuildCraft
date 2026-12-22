@@ -47,11 +47,11 @@ public class BCSilicon {
         tabFacades = CreativeTabManager.createTab("buildcraft.facades");
         FacadeAPI.registry = FacadeStateManager.INSTANCE;
 
-        BCSiliconConfig.init();
+        BCSiliconConfig.preInit();
         BCSiliconBlocks.init(modEventBus);
         BCSiliconPlugs.init(modEventBus);
         BCSiliconItems.init(modEventBus);
-        BCSiliconStatements.init();
+        BCSiliconStatements.preInit();
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::loadComplete);

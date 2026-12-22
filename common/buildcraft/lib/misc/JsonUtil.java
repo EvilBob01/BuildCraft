@@ -510,38 +510,38 @@ public class JsonUtil {
                 } : null;
             }
         }).registerTypeAdapter(ByteTag.class,
-            (JsonSerializer<ByteTag>) (src, typeOfSrc, context) -> new JsonPrimitive(src.getByte()))
+            (JsonSerializer<ByteTag>) (src, typeOfSrc, context) -> new JsonPrimitive(src.getAsByte()))
             .registerTypeAdapter(ByteTag.class,
                 (JsonDeserializer<
                     ByteTag>) (json, typeOfT, context) -> ByteTag.valueOf(json.getAsJsonPrimitive().getAsByte()))
             .registerTypeAdapter(ShortTag.class,
-                (JsonSerializer<ShortTag>) (src, typeOfSrc, context) -> new JsonPrimitive(src.getShort()))
+                (JsonSerializer<ShortTag>) (src, typeOfSrc, context) -> new JsonPrimitive(src.getAsShort()))
             .registerTypeAdapter(ShortTag.class,
                 (JsonDeserializer<
                     ShortTag>) (json, typeOfT, context) -> ShortTag.valueOf(json.getAsJsonPrimitive().getAsShort()))
             .registerTypeAdapter(IntTag.class,
-                (JsonSerializer<IntTag>) (src, typeOfSrc, context) -> new JsonPrimitive(src.getInt()))
+                (JsonSerializer<IntTag>) (src, typeOfSrc, context) -> new JsonPrimitive(src.getAsInt()))
             .registerTypeAdapter(IntTag.class,
                 (JsonDeserializer<
                     IntTag>) (json, typeOfT, context) -> IntTag.valueOf(json.getAsJsonPrimitive().getAsInt()))
             .registerTypeAdapter(LongTag.class,
-                (JsonSerializer<LongTag>) (src, typeOfSrc, context) -> new JsonPrimitive(src.getLong()))
+                (JsonSerializer<LongTag>) (src, typeOfSrc, context) -> new JsonPrimitive(src.getAsLong()))
             .registerTypeAdapter(LongTag.class,
                 (JsonDeserializer<
                     LongTag>) (json, typeOfT, context) -> LongTag.valueOf(json.getAsJsonPrimitive().getAsLong()))
             .registerTypeAdapter(FloatTag.class,
-                (JsonSerializer<FloatTag>) (src, typeOfSrc, context) -> new JsonPrimitive(src.getFloat()))
+                (JsonSerializer<FloatTag>) (src, typeOfSrc, context) -> new JsonPrimitive(src.getAsFloat()))
             .registerTypeAdapter(FloatTag.class,
                 (JsonDeserializer<
                     FloatTag>) (json, typeOfT, context) -> FloatTag.valueOf(json.getAsJsonPrimitive().getAsFloat()))
             .registerTypeAdapter(DoubleTag.class,
-                (JsonSerializer<DoubleTag>) (src, typeOfSrc, context) -> new JsonPrimitive(src.getDouble()))
+                (JsonSerializer<DoubleTag>) (src, typeOfSrc, context) -> new JsonPrimitive(src.getAsDouble()))
             .registerTypeAdapter(DoubleTag.class,
                 (JsonDeserializer<DoubleTag>) (json, typeOfT,
                     context) -> DoubleTag.valueOf(json.getAsJsonPrimitive().getAsDouble()))
             .registerTypeAdapter(ByteArrayTag.class, (JsonSerializer<ByteArrayTag>) (src, typeOfSrc, context) -> {
                 JsonArray jsonArray = new JsonArray();
-                for (byte element : src.getByteArray()) {
+                for (byte element : src.getAsByteArray()) {
                     jsonArray.add(new JsonPrimitive(element));
                 }
                 return jsonArray;
@@ -551,7 +551,7 @@ public class JsonUtil {
                     ArrayUtils.toPrimitive(StreamSupport.stream(json.getAsJsonArray().spliterator(), false)
                         .map(JsonElement::getAsByte).toArray(Byte[]::new))))
             .registerTypeAdapter(StringTag.class,
-                (JsonSerializer<StringTag>) (src, typeOfSrc, context) -> new JsonPrimitive(src.getString()))
+                (JsonSerializer<StringTag>) (src, typeOfSrc, context) -> new JsonPrimitive(src.getAsString()))
             .registerTypeAdapter(StringTag.class,
                 (JsonDeserializer<StringTag>) (json, typeOfT,
                     context) -> StringTag.valueOf(json.getAsJsonPrimitive().getAsString()))
@@ -583,7 +583,7 @@ public class JsonUtil {
                 return nbtTagCompound;
             }).registerTypeAdapter(IntArrayTag.class, (JsonSerializer<IntArrayTag>) (src, typeOfSrc, context) -> {
                 JsonArray jsonArray = new JsonArray();
-                for (int element : src.getIntArray()) {
+                for (int element : src.getAsIntArray()) {
                     jsonArray.add(new JsonPrimitive(element));
                 }
                 return jsonArray;
