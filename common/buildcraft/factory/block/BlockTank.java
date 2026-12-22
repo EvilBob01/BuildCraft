@@ -42,8 +42,8 @@ public class BlockTank extends BlockBCTile_Neptune implements ICustomPipeConnect
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
-        return new TileTank();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileTank(pos, state);
     }
 
     @Override

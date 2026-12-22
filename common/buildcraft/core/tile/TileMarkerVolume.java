@@ -4,6 +4,7 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 package buildcraft.core.tile;
 
+import buildcraft.core.BCCoreBlocks;
 import net.minecraft.core.HolderLookup;
 import java.io.IOException;
 import java.util.List;
@@ -49,8 +50,8 @@ public class TileMarkerVolume extends TileMarker<VolumeConnection> implements IT
 
     private boolean showSignals = false;
 
-    public TileMarkerVolume(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileMarkerVolume(BlockPos pos, BlockState state) {
+        super(BCCoreBlocks.tileMarkerVolume, pos, state);
         caps.addCapabilityInstance(TilesAPI.CAP_TILE_AREA_PROVIDER, this, EnumPipePart.VALUES);
     }
 

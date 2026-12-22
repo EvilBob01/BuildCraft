@@ -50,8 +50,8 @@ public class BlockFloodGate extends BlockBCTile_Neptune {
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
-        return new TileFloodGate();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileFloodGate(pos, state);
     }
 
     @Override

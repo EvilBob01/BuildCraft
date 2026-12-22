@@ -112,8 +112,8 @@ public class TileArchitectTable extends TileBC_Neptune implements ITickable, IDe
         DeltaManager.EnumNetworkVisibility.GUI_ONLY
     );
 
-    public TileArchitectTable(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileArchitectTable(BlockPos pos, BlockState state) {
+        super(BCBuildersBlocks.tileArchitectTable, pos, state);
     }
 
     @Override

@@ -26,8 +26,8 @@ public class BlockElectronicLibrary extends BlockBCTile_Neptune implements IBloc
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
-        return new TileElectronicLibrary();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileElectronicLibrary(pos, state);
     }
 
     @Override

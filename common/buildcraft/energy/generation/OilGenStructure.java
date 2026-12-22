@@ -291,9 +291,7 @@ public abstract class OilGenStructure {
                 spring = (TileSpringOil) tile;
             } else {
                 BCLog.logger.warn("[energy.gen.oil] Setting the blockstate didn't also set the tile at " + pos);
-                spring = new TileSpringOil();
-                spring.setLevel(world);
-                spring.setPos(pos);
+                spring = new TileSpringOil(pos, state);
                 world.setBlockEntity(spring);
             }
             spring.totalSources = count;

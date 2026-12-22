@@ -6,6 +6,7 @@
 
 package buildcraft.factory.block;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,7 +24,7 @@ public class BlockMiningWell extends BlockBCTile_Neptune implements IBlockWithFa
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level worldIn, BlockState state) {
-        return new TileMiningWell();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileMiningWell(pos, state);
     }
 }

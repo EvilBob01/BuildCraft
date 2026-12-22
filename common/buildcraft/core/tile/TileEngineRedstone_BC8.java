@@ -4,6 +4,7 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 package buildcraft.core.tile;
 
+import buildcraft.core.BCCoreBlocks;
 import javax.annotation.Nonnull;
 
 import net.minecraft.resources.ResourceLocation;
@@ -23,8 +24,8 @@ public class TileEngineRedstone_BC8 extends TileEngineBase_BC8 {
     private static final ResourceLocation ADVANCEMENT = ResourceLocation.parse("buildcraftcore:free_power");
     private boolean givenAdvancement = false;
 
-    public TileEngineRedstone_BC8(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileEngineRedstone_BC8(BlockPos pos, BlockState state) {
+        super(BCCoreBlocks.tileEngineRedstone, pos, state);
     }
 
     @Nonnull

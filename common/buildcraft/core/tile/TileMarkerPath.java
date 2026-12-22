@@ -4,6 +4,7 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 package buildcraft.core.tile;
 
+import buildcraft.core.BCCoreBlocks;
 import com.google.common.collect.ImmutableList;
 
 import net.minecraft.core.BlockPos;
@@ -19,8 +20,8 @@ import buildcraft.core.marker.PathConnection;
 
 public class TileMarkerPath extends TileMarker<PathConnection> implements IPathProvider {
 
-    public TileMarkerPath(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileMarkerPath(BlockPos pos, BlockState state) {
+        super(BCCoreBlocks.tileMarkerPath, pos, state);
     }
 
     @Override

@@ -49,7 +49,7 @@ public class BCSilicon {
 
         BCSiliconConfig.preInit();
         BCSiliconBlocks.init(modEventBus);
-        BCSiliconPlugs.init(modEventBus);
+        BCSiliconPlugs.preInit();
         BCSiliconItems.init(modEventBus);
         BCSiliconStatements.preInit();
 

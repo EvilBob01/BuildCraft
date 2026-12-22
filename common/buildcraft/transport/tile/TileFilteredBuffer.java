@@ -6,6 +6,7 @@
 
 package buildcraft.transport.tile;
 
+import buildcraft.transport.BCTransportBlocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.BlockPos;
@@ -21,8 +22,8 @@ public class TileFilteredBuffer extends TileBC_Neptune {
     public final ItemHandlerSimple invFilter;
     public final ItemHandlerFiltered invMain;
 
-    public TileFilteredBuffer(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileFilteredBuffer(BlockPos pos, BlockState state) {
+        super(BCTransportBlocks.tileFilteredBuffer, pos, state);
         invFilter = itemManager.addInvHandler("filter", 9, EnumAccess.PHANTOM);
         invFilter.setLimitedInsertor(1);
 

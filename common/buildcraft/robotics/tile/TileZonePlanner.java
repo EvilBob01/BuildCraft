@@ -6,6 +6,7 @@
 
 package buildcraft.robotics.tile;
 
+import buildcraft.robotics.BCRoboticsBlocks;
 import net.minecraft.core.HolderLookup;
 import java.io.IOException;
 import java.util.List;
@@ -98,8 +99,8 @@ public class TileZonePlanner extends TileBC_Neptune implements ITickable, IDebug
     public final DeltaInt deltaProgressOutput = deltaManager.addDelta("progressOutput", EnumNetworkVisibility.GUI_ONLY);
     public ZonePlan[] layers = new ZonePlan[16];
 
-    public TileZonePlanner(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileZonePlanner(BlockPos pos, BlockState state) {
+        super(BCRoboticsBlocks.tileZonePlanner, pos, state);
         for (int i = 0; i < layers.length; i++) {
             layers[i] = new ZonePlan();
         }

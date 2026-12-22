@@ -24,6 +24,8 @@ import buildcraft.api.transport.pipe.IItemPipe;
 import buildcraft.api.transport.pipe.IPipeRegistry;
 import buildcraft.api.transport.pipe.PipeDefinition;
 
+import net.neoforged.bus.api.IEventBus;
+
 import buildcraft.lib.registry.RegistrationHelper;
 
 import buildcraft.transport.item.ItemPipeHolder;
@@ -34,6 +36,11 @@ public enum PipeRegistry implements IPipeRegistry {
     private final RegistrationHelper helper = new RegistrationHelper();
     private final Map<ResourceLocation, PipeDefinition> definitions = new HashMap<>();
     private final Map<PipeDefinition, IItemPipe> pipeItems = new IdentityHashMap<>();
+
+    /** Pipe items are created by the modules' item definitions; this registers them. */
+    public void register(IEventBus modEventBus) {
+        helper.register(modEventBus, () -> {});
+    }
 
     @Override
     public void registerPipe(PipeDefinition definition) {

@@ -56,7 +56,7 @@ public class BCLib {
         ExpressionDebugManager.logger = BCLog.logger::info;
         ExpressionCompat.setup();
 
-        BCLibRegistries.init(modEventBus);
+        BCLibRegistries.fmlPreInit();
         BCLibItems.init(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
@@ -67,7 +67,7 @@ public class BCLib {
         NeoForge.EVENT_BUS.addListener(this::serverStarting);
 
         BCLibProxy.init(modEventBus);
-        BuildCraftObjectCaches.init(modEventBus);
+        BuildCraftObjectCaches.fmlPreInit();
         MessageManager.init(modEventBus);
     }
 

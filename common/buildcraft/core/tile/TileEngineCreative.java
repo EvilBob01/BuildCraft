@@ -4,6 +4,7 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 package buildcraft.core.tile;
 
+import buildcraft.core.BCCoreBlocks;
 import net.minecraft.core.HolderLookup;
 import java.io.IOException;
 
@@ -37,8 +38,8 @@ public class TileEngineCreative extends TileEngineBase_BC8 {
     public static final long[] outputs = { 1, 2, 4, 8, 16, 32, 64, 128, 256 };
     public int currentOutputIndex = 0;
 
-    public TileEngineCreative(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileEngineCreative(BlockPos pos, BlockState state) {
+        super(BCCoreBlocks.tileEngineCreative, pos, state);
     }
 
     @Override

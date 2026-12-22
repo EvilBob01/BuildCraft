@@ -6,6 +6,7 @@
 
 package buildcraft.builders.tile;
 
+import buildcraft.lib.tile.ITickable;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.core.HolderLookup;
 import java.io.IOException;
@@ -94,7 +95,7 @@ import buildcraft.core.marker.VolumeConnection;
 import buildcraft.core.marker.VolumeSubCache;
 import buildcraft.core.tile.TileMarkerVolume;
 
-public class TileQuarry extends TileBC_Neptune implements IDebuggable, IChunkLoadingTile {
+public class TileQuarry extends TileBC_Neptune implements IDebuggable, IChunkLoadingTile, ITickable {
     public static final boolean DEBUG_QUARRY = BCDebugging.shouldDebugLog("builders.quarry");
     private static final long MAX_POWER_PER_TICK = 512 * MjAPI.MJ;
     private static final ResourceLocation ADVANCEMENT_COMPLETE
@@ -126,8 +127,8 @@ public class TileQuarry extends TileBC_Neptune implements IDebuggable, IChunkLoa
 
     // TODO: IWorldEventListener removed in 1.21.1 - quarry block change detection needs NeoForge event subscription
 
-    public TileQuarry(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileQuarry(BlockPos pos, BlockState state) {
+        super(BCBuildersBlocks.tileQuarry, pos, state);
         caps.addProvider(new MjCapabilityHelper(new MjBatteryReceiver(battery)));
         caps.addCapabilityInstance(
             CapUtil.CAP_ITEM_TRANSACTOR, AutomaticProvidingTransactor.INSTANCE, EnumPipePart.VALUES

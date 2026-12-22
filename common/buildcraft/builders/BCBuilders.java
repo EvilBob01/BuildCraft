@@ -35,7 +35,7 @@ public class BCBuilders {
         RegistryConfig.useOtherModConfigFor(MODID, BCCore.MODID);
 
         BCBuildersConfig.preInit();
-        BCBuildersRegistries.init(modEventBus);
+        BCBuildersRegistries.preInit();
         BCBuildersItems.init(modEventBus);
         BCBuildersBlocks.init(modEventBus);
         BCBuildersStatements.preInit();

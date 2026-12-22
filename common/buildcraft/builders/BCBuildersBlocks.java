@@ -4,6 +4,8 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 package buildcraft.builders;
 
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.IEventBus;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.Block;
 
@@ -36,6 +38,17 @@ public class BCBuildersBlocks {
     public static BlockFrame frame;
     public static BlockQuarry quarry;
 
+    public static BlockEntityType<TileFiller> tileFiller;
+    public static BlockEntityType<TileBuilder> tileBuilder;
+    public static BlockEntityType<TileArchitectTable> tileArchitectTable;
+    public static BlockEntityType<TileElectronicLibrary> tileElectronicLibrary;
+    public static BlockEntityType<TileReplacer> tileReplacer;
+    public static BlockEntityType<TileQuarry> tileQuarry;
+
+    public static void init(IEventBus modEventBus) {
+        HELPER.register(modEventBus, BCBuildersBlocks::fmlPreInit);
+    }
+
     public static void fmlPreInit() {
         filler = HELPER.addBlockAndItem(new BlockFiller(Block.Properties.of(), "block.filler"));
         builder = HELPER.addBlockAndItem(new BlockBuilder(Block.Properties.of(), "block.builder"));
@@ -45,14 +58,15 @@ public class BCBuildersBlocks {
 
         frame = HELPER.addBlockAndItem(new BlockFrame(Block.Properties.of(), "block.frame"));
         quarry = HELPER.addBlockAndItem(new BlockQuarry(Block.Properties.of(), "block.quarry"));
+        registerTiles();
     }
 
-    public static void fmlInit() {
-        HELPER.registerTile(TileFiller.class, "tile.filler");
-        HELPER.registerTile(TileBuilder.class, "tile.builder");
-        HELPER.registerTile(TileArchitectTable.class, "tile.architect");
-        HELPER.registerTile(TileElectronicLibrary.class, "tile.library");
-        HELPER.registerTile(TileReplacer.class, "tile.replacer");
-        HELPER.registerTile(TileQuarry.class, "tile.quarry");
+    private static void registerTiles() {
+        tileFiller = HELPER.registerTile("tile.filler", TileFiller::new, filler);
+        tileBuilder = HELPER.registerTile("tile.builder", TileBuilder::new, builder);
+        tileArchitectTable = HELPER.registerTile("tile.architect", TileArchitectTable::new, architect);
+        tileElectronicLibrary = HELPER.registerTile("tile.library", TileElectronicLibrary::new, library);
+        tileReplacer = HELPER.registerTile("tile.replacer", TileReplacer::new, replacer);
+        tileQuarry = HELPER.registerTile("tile.quarry", TileQuarry::new, quarry);
     }
 }

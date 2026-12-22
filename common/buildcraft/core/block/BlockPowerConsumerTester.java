@@ -1,5 +1,6 @@
 package buildcraft.core.block;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -17,7 +18,7 @@ public class BlockPowerConsumerTester extends BlockBCTile_Neptune {
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level worldIn, BlockState state) {
-        return new TilePowerConsumerTester();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TilePowerConsumerTester(pos, state);
     }
 }

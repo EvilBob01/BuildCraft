@@ -55,18 +55,18 @@ public class BlockLaserTable extends BlockBCTile_Neptune implements ILaserTarget
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
         switch(type) {
             case ASSEMBLY_TABLE:
-                return new TileAssemblyTable();
+                return new TileAssemblyTable(pos, state);
             case ADVANCED_CRAFTING_TABLE:
-                return new TileAdvancedCraftingTable();
+                return new TileAdvancedCraftingTable(pos, state);
             case INTEGRATION_TABLE:
-                return new TileIntegrationTable();
+                return new TileIntegrationTable(pos, state);
             case CHARGING_TABLE:
-                return new TileChargingTable();
+                return new TileChargingTable(pos, state);
             case PROGRAMMING_TABLE:
-                return new TileProgrammingTable_Neptune();
+                return new TileProgrammingTable_Neptune(pos, state);
         }
         return null;
     }

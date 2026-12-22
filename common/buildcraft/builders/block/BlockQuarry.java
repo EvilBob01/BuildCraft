@@ -72,8 +72,8 @@ public class BlockQuarry extends BlockBCTile_Neptune implements IBlockWithFacing
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
-        return new TileQuarry();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileQuarry(pos, state);
     }
 
     @Override

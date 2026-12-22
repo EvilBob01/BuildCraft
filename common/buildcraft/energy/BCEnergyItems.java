@@ -4,6 +4,7 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 package buildcraft.energy;
 
+import net.neoforged.bus.api.IEventBus;
 import buildcraft.lib.item.ItemBC_Neptune;
 import buildcraft.lib.registry.RegistrationHelper;
 
@@ -12,6 +13,10 @@ public class BCEnergyItems {
     private static final RegistrationHelper HELPER = new RegistrationHelper();
 
     public static ItemBC_Neptune globOil;
+
+    public static void init(IEventBus modEventBus) {
+        HELPER.register(modEventBus, BCEnergyItems::preInit);
+    }
 
     public static void preInit() {
         globOil = HELPER.addItem(new ItemBC_Neptune("item.glob.oil"));

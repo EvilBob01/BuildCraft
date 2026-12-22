@@ -32,8 +32,8 @@ public class BlockDistiller extends BlockBCTile_Neptune implements IBlockWithFac
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level worldIn, BlockState state) {
-        return new TileDistiller_BC8();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileDistiller_BC8(pos, state);
     }
 
     @Override

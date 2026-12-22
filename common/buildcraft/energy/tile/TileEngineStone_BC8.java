@@ -4,6 +4,7 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 package buildcraft.energy.tile;
 
+import buildcraft.energy.BCEnergyBlocks;
 import net.minecraft.core.HolderLookup;
 import java.util.List;
 
@@ -56,8 +57,8 @@ public class TileEngineStone_BC8 extends TileEngineBase_BC8 {
 
     private boolean isForceInserting = false;
 
-    public TileEngineStone_BC8(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileEngineStone_BC8(BlockPos pos, BlockState state) {
+        super(BCEnergyBlocks.tileEngineStone, pos, state);
         invFuel = itemManager.addInvHandler("fuel", 1, this::isValidFuel, EnumAccess.BOTH, EnumPipePart.VALUES);
     }
 

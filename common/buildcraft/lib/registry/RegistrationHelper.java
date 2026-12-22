@@ -1,12 +1,13 @@
 package buildcraft.lib.registry;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Function;
 
 import javax.annotation.Nullable;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -14,7 +15,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockState;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.BlockCapability;
@@ -41,18 +41,24 @@ public final class RegistrationHelper {
     private final List<Item> items = new ArrayList<>();
     private final List<BlockEntityEntry<?>> blockEntities = new ArrayList<>();
 
-    private static IEventBus MOD_BUS;
+    private Runnable definitions;
 
-    public static void init(IEventBus modEventBus) {
-        MOD_BUS = modEventBus;
+    /** Subscribes this helper to the owning mod's event bus. Blocks, items and block entity types may only be
+     * constructed while the registries are open, so {@code definitions} runs from the first {@link RegisterEvent}
+     * rather than from the mod constructor. */
+    public void register(IEventBus modEventBus, Runnable definitions) {
+        this.definitions = definitions;
+        modEventBus.addListener(this::onRegisterBlocks);
+        modEventBus.addListener(this::onRegisterItems);
+        modEventBus.addListener(this::onRegisterBlockEntities);
+        modEventBus.addListener(this::onRegisterCapabilities);
     }
 
-    public RegistrationHelper() {
-        if (MOD_BUS != null) {
-            MOD_BUS.addListener(this::onRegisterBlocks);
-            MOD_BUS.addListener(this::onRegisterItems);
-            MOD_BUS.addListener(this::onRegisterBlockEntities);
-            MOD_BUS.addListener(this::onRegisterCapabilities);
+    private void define() {
+        if (definitions != null) {
+            Runnable run = definitions;
+            definitions = null;
+            run.run();
         }
     }
 
@@ -61,10 +67,13 @@ public final class RegistrationHelper {
     }
 
     private void onRegisterBlocks(RegisterEvent event) {
+        if (event.getRegistryKey().equals(Registries.BLOCK)) {
+            define();
+        }
         event.register(Registries.BLOCK, helper -> {
             for (Block block : blocks) {
                 if (block instanceof BlockBCBase_Neptune bcBlock && !bcBlock.id.isEmpty()) {
-                    String regName = TagManager.get(bcBlock.id, EnumTagType.REGISTRY_NAME);
+                    String regName = TagManager.getTag(bcBlock.id, EnumTagType.REGISTRY_NAME);
                     helper.register(ResourceLocation.parse(regName), block);
                 }
             }
@@ -75,7 +84,7 @@ public final class RegistrationHelper {
         event.register(Registries.ITEM, helper -> {
             for (Item item : items) {
                 if (item instanceof IItemBuildCraft bcItem && !bcItem.id().isEmpty()) {
-                    String regName = TagManager.get(bcItem.id(), EnumTagType.REGISTRY_NAME);
+                    String regName = TagManager.getTag(bcItem.id(), EnumTagType.REGISTRY_NAME);
                     helper.register(ResourceLocation.parse(regName), item);
                 }
             }
@@ -85,16 +94,9 @@ public final class RegistrationHelper {
     private void onRegisterBlockEntities(RegisterEvent event) {
         event.register(Registries.BLOCK_ENTITY_TYPE, helper -> {
             for (BlockEntityEntry<?> entry : blockEntities) {
-                helper.register(entry.registryName, buildAndRetain(entry));
+                helper.register(entry.registryName(), entry.type());
             }
         });
-    }
-
-    /** Builds the type and keeps a reference, so {@link #onRegisterCapabilities} can attach capabilities to it. */
-    private static <T extends BlockEntity> BlockEntityType<T> buildAndRetain(BlockEntityEntry<T> entry) {
-        BlockEntityType<T> type = entry.buildType();
-        entry.type = type;
-        return type;
     }
 
     /** Every {@link BlockCapability} BuildCraft exposes on blocks.
@@ -131,12 +133,9 @@ public final class RegistrationHelper {
      * exposes internally. */
     private void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
         for (BlockEntityEntry<?> entry : blockEntities) {
-            if (entry.type == null || !ICapabilityAccessor.class.isAssignableFrom(entry.clazz)) {
-                // Not registered (disabled by config), or a tile that doesn't expose capabilities at all.
-                continue;
-            }
+            // Tiles that don't implement ICapabilityAccessor simply return null from the provider.
             for (BlockCapability<?, Direction> cap : BC_BLOCK_CAPABILITIES) {
-                registerAccessorCapability(event, cap, entry.type);
+                registerAccessorCapability(event, cap, entry.type());
             }
         }
     }
@@ -217,38 +216,21 @@ public final class RegistrationHelper {
         return added;
     }
 
-    public <T extends BlockEntity> void registerTile(Class<T> clazz, String id, Block... validBlocks) {
-        String regName = TagManager.get(id, EnumTagType.REGISTRY_NAME);
-        blockEntities.add(new BlockEntityEntry<>(ResourceLocation.parse(regName), clazz, validBlocks));
+    /** Creates the block entity type now and registers it when the block entity registry fires. Returns null if
+     * every valid block is disabled. */
+    @Nullable
+    public <T extends BlockEntity> BlockEntityType<T> registerTile(
+        String id, BlockEntityType.BlockEntitySupplier<T> factory, Block... validBlocks
+    ) {
+        Block[] enabled = Arrays.stream(validBlocks).filter(Objects::nonNull).toArray(Block[]::new);
+        if (enabled.length == 0) {
+            return null;
+        }
+        String regName = TagManager.getTag(id, EnumTagType.REGISTRY_NAME);
+        BlockEntityType<T> type = BlockEntityType.Builder.of(factory, enabled).build(null);
+        blockEntities.add(new BlockEntityEntry<>(ResourceLocation.parse(regName), type));
+        return type;
     }
 
-    private static final class BlockEntityEntry<T extends BlockEntity> {
-        final ResourceLocation registryName;
-        final Class<T> clazz;
-        final Block[] validBlocks;
-
-        /** Retained after registration so {@link RegisterCapabilitiesEvent} can attach capabilities to this type.
-         * Null until {@link #buildType()} has run. */
-        @Nullable
-        BlockEntityType<T> type;
-
-        BlockEntityEntry(ResourceLocation name, Class<T> clazz, Block[] blocks) {
-            this.registryName = name;
-            this.clazz = clazz;
-            this.validBlocks = blocks;
-        }
-
-        BlockEntityType<T> buildType() {
-            return BlockEntityType.Builder.<T>of(
-                (pos, state) -> {
-                    try {
-                        return clazz.getConstructor(BlockPos.class, BlockState.class).newInstance(pos, state);
-                    } catch (Exception e) {
-                        throw new RuntimeException("Cannot instantiate " + clazz.getName(), e);
-                    }
-                },
-                validBlocks
-            ).build(null);
-        }
-    }
+    private record BlockEntityEntry<T extends BlockEntity>(ResourceLocation registryName, BlockEntityType<T> type) {}
 }

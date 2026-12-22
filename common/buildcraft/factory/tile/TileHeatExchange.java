@@ -1,5 +1,6 @@
 package buildcraft.factory.tile;
 
+import buildcraft.lib.tile.ITickable;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.core.HolderLookup;
 import java.io.IOException;
@@ -66,7 +67,7 @@ import buildcraft.lib.tile.TileBC_Neptune;
 import buildcraft.factory.BCFactoryBlocks;
 import buildcraft.factory.block.BlockHeatExchange;
 
-public class TileHeatExchange extends TileBC_Neptune implements IDebuggable {
+public class TileHeatExchange extends TileBC_Neptune implements IDebuggable, ITickable {
     public static final IdAllocator IDS = TileBC_Neptune.IDS.makeChild("HeatExchanger");
     public static final int NET_ID_CHANGE_SECTION = IDS.allocId("CHANGE_SECTION");
     public static final int NET_ID_TANK_IN = IDS.allocId("TANK_IN");
@@ -85,8 +86,8 @@ public class TileHeatExchange extends TileBC_Neptune implements IDebuggable {
     protected ExchangeSection section;
     private boolean checkNeighbours;
 
-    public TileHeatExchange(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileHeatExchange(BlockPos pos, BlockState state) {
+        super(BCFactoryBlocks.tileHeatExchange, pos, state);
     }
 
     @Override

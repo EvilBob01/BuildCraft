@@ -47,8 +47,8 @@ public class BlockBuilder extends BlockBCTile_Neptune implements IBlockWithFacin
     // Others
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
-        return new TileBuilder();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileBuilder(pos, state);
     }
 
     @Override

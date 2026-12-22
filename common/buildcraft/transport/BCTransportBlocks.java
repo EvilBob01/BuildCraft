@@ -6,6 +6,8 @@
 
 package buildcraft.transport;
 
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.IEventBus;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.Block;
 
@@ -22,11 +24,18 @@ public class BCTransportBlocks {
     public static BlockFilteredBuffer filteredBuffer;
     public static BlockPipeHolder pipeHolder;
 
+    public static BlockEntityType<TileFilteredBuffer> tileFilteredBuffer;
+    public static BlockEntityType<TilePipeHolder> tilePipeHolder;
+
+    public static void init(IEventBus modEventBus) {
+        HELPER.register(modEventBus, BCTransportBlocks::preInit);
+    }
+
     public static void preInit() {
         filteredBuffer = HELPER.addBlockAndItem(new BlockFilteredBuffer(Block.Properties.of(), "block.filtered_buffer"));
         pipeHolder = HELPER.addBlock(new BlockPipeHolder(Block.Properties.of(), "block.pipe_holder"));
 
-        HELPER.registerTile(TileFilteredBuffer.class, "tile.filtered_buffer");
-        HELPER.registerTile(TilePipeHolder.class, "tile.pipe_holder");
+        tileFilteredBuffer = HELPER.registerTile("tile.filtered_buffer", TileFilteredBuffer::new, filteredBuffer);
+        tilePipeHolder = HELPER.registerTile("tile.pipe_holder", TilePipeHolder::new, pipeHolder);
     }
 }

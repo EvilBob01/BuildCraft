@@ -6,6 +6,7 @@
 
 package buildcraft.silicon.tile;
 
+import buildcraft.silicon.BCSiliconBlocks;
 import net.minecraft.core.HolderLookup;
 import java.io.IOException;
 import java.util.Iterator;
@@ -62,8 +63,8 @@ public class TileAssemblyTable extends TileLaserTableBase {
 
     private static final ResourceLocation ADVANCEMENT = ResourceLocation.parse("buildcraftsilicon:precision_crafting");
 
-    public TileAssemblyTable(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileAssemblyTable(BlockPos pos, BlockState state) {
+        super(BCSiliconBlocks.tileAssemblyTable, pos, state);
     }
 
     @Override

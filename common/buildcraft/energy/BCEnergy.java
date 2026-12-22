@@ -32,7 +32,7 @@ public class BCEnergy {
         RegistryConfig.useOtherModConfigFor(MODID, BCCore.MODID);
 
         BCEnergyConfig.preInit();
-        BCEnergyEntities.init(modEventBus);
+        BCEnergyEntities.preInit();
         BCEnergyFluids.init(modEventBus);
         BCEnergyBlocks.init(modEventBus);
         BCEnergyItems.init(modEventBus);

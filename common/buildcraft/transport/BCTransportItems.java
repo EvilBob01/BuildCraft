@@ -6,6 +6,7 @@
 
 package buildcraft.transport;
 
+import net.neoforged.bus.api.IEventBus;
 import buildcraft.api.transport.pipe.PipeDefinition;
 
 import buildcraft.lib.item.ItemBC_Neptune;
@@ -86,6 +87,10 @@ public class BCTransportItems {
     public static ItemPluggableSimple plugPowerAdaptor;
 
     public static ItemWire wire;
+
+    public static void init(IEventBus modEventBus) {
+        HELPER.register(modEventBus, BCTransportItems::preInit);
+    }
 
     public static void preInit() {
         waterproof = HELPER.addItem(new ItemBC_Neptune("item.waterproof"));

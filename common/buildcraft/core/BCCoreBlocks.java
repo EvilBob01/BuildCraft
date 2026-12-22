@@ -4,6 +4,8 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 package buildcraft.core;
 
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.IEventBus;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.Block;
 
@@ -38,6 +40,16 @@ public class BCCoreBlocks {
     public static BlockMarkerPath markerPath;
     public static BlockPowerConsumerTester powerTester;
 
+    public static BlockEntityType<TileMarkerVolume> tileMarkerVolume;
+    public static BlockEntityType<TileMarkerPath> tileMarkerPath;
+    public static BlockEntityType<TileEngineRedstone_BC8> tileEngineRedstone;
+    public static BlockEntityType<TileEngineCreative> tileEngineCreative;
+    public static BlockEntityType<TilePowerConsumerTester> tilePowerConsumerTester;
+
+    public static void init(IEventBus modEventBus) {
+        HELPER.register(modEventBus, BCCoreBlocks::preInit);
+    }
+
     public static void preInit() {
         spring = HELPER.addBlockAndItem(new BlockSpring("block.spring"), ItemBlockSpring::new);
         decorated = HELPER.addBlockAndItem(new BlockDecoration("block.decorated"), ItemBlockDecorated::new);
@@ -53,12 +65,12 @@ public class BCCoreBlocks {
             engine.registerEngine(EnumEngineType.CREATIVE, TileEngineCreative::new);
         }
 
-        HELPER.registerTile(TileMarkerVolume.class, "tile.marker.volume");
-        HELPER.registerTile(TileMarkerPath.class, "tile.marker.path");
-        HELPER.registerTile(TileEngineRedstone_BC8.class, "tile.engine.wood");
-        HELPER.registerTile(TileEngineCreative.class, "tile.engine.creative");
+        tileMarkerVolume = HELPER.registerTile("tile.marker.volume", TileMarkerVolume::new, markerVolume);
+        tileMarkerPath = HELPER.registerTile("tile.marker.path", TileMarkerPath::new, markerPath);
+        tileEngineRedstone = HELPER.registerTile("tile.engine.wood", TileEngineRedstone_BC8::new, engine);
+        tileEngineCreative = HELPER.registerTile("tile.engine.creative", TileEngineCreative::new, engine);
         if (BCLib.DEV) {
-            HELPER.registerTile(TilePowerConsumerTester.class, "tile.power_tester");
+            tilePowerConsumerTester = HELPER.registerTile("tile.power_tester", TilePowerConsumerTester::new, powerTester);
         }
     }
 }

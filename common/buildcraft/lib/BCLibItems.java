@@ -4,6 +4,7 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 package buildcraft.lib;
 
+import net.neoforged.bus.api.IEventBus;
 import buildcraft.lib.item.ItemDebugger;
 import buildcraft.lib.item.ItemGuide;
 import buildcraft.lib.item.ItemGuideNote;
@@ -33,6 +34,10 @@ public class BCLibItems {
 
     public static boolean isDebuggerEnabled() {
         return enableDebugger;
+    }
+
+    public static void init(IEventBus modEventBus) {
+        HELPER.register(modEventBus, BCLibItems::fmlPreInit);
     }
 
     public static void fmlPreInit() {

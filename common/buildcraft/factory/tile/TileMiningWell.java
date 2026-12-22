@@ -53,8 +53,8 @@ public class TileMiningWell extends TileMiner {
         }
     };
 
-    public TileMiningWell(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileMiningWell(BlockPos pos, BlockState state) {
+        super(BCFactoryBlocks.tileMiningWell, pos, state);
         caps.addCapabilityInstance(CapUtil.CAP_ITEM_TRANSACTOR, AutomaticProvidingTransactor.INSTANCE, EnumPipePart.VALUES);
     }
 

@@ -6,6 +6,7 @@
 
 package buildcraft.silicon.tile;
 
+import buildcraft.silicon.BCSiliconBlocks;
 import net.minecraft.core.HolderLookup;
 import java.io.IOException;
 import java.util.List;
@@ -55,8 +56,8 @@ public class TileIntegrationTable extends TileLaserTableBase {
     );
     public IntegrationRecipe recipe;
 
-    public TileIntegrationTable(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileIntegrationTable(BlockPos pos, BlockState state) {
+        super(BCSiliconBlocks.tileIntegrationTable, pos, state);
     }
 
     private boolean extract(IngredientStack item, ImmutableList<IngredientStack> items, boolean simulate) {

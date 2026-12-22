@@ -6,6 +6,7 @@
 
 package buildcraft.builders.tile;
 
+import buildcraft.builders.BCBuildersBlocks;
 import java.util.Date;
 
 import net.minecraft.world.item.ItemStack;
@@ -59,8 +60,8 @@ public class TileReplacer extends TileBC_Neptune implements ITickable {
         ItemHandlerManager.EnumAccess.NONE
     );
 
-    public TileReplacer(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileReplacer(BlockPos pos, BlockState state) {
+        super(BCBuildersBlocks.tileReplacer, pos, state);
     }
 
     @Override

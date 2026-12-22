@@ -6,6 +6,8 @@
 
 package buildcraft.builders.tile;
 
+import buildcraft.lib.tile.ITickable;
+import buildcraft.builders.BCBuildersBlocks;
 import net.minecraft.core.HolderLookup;
 import java.io.IOException;
 import java.util.List;
@@ -118,8 +120,8 @@ public class TileFiller extends TileBC_Neptune
     private BuildingInfo buildingInfo;
     public TemplateBuilder builder = new TemplateBuilder(this);
 
-    public TileFiller(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileFiller(BlockPos pos, BlockState state) {
+        super(BCBuildersBlocks.tileFiller, pos, state);
         caps.addProvider(new MjCapabilityHelper(new MjBatteryReceiver(battery)));
         caps.addCapabilityInstance(TilesAPI.CAP_CONTROLLABLE, this, EnumPipePart.VALUES);
     }

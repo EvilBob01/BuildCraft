@@ -1,7 +1,9 @@
 package buildcraft.api.enums;
 
 import java.util.Locale;
-import java.util.function.Supplier;
+import java.util.function.BiFunction;
+
+import net.minecraft.core.BlockPos;
 
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Blocks;
@@ -19,7 +21,7 @@ public enum EnumSpring implements StringRepresentable {
     public final int tickRate, chance;
     public BlockState liquidBlock;
     public boolean canGen = true;
-    public Supplier<BlockEntity> tileConstructor;
+    public BiFunction<BlockPos, BlockState, BlockEntity> tileConstructor;
 
     private final String lowerCaseName = name().toLowerCase(Locale.ROOT);
 

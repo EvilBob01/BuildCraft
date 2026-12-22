@@ -1,5 +1,6 @@
 package buildcraft.energy.tile;
 
+import buildcraft.energy.BCEnergyBlocks;
 import net.minecraft.core.HolderLookup;
 import buildcraft.lib.misc.CapUtil;
 
@@ -87,8 +88,8 @@ public class TileDynamoMJ extends TileBC_Neptune implements ITickable, IEngineLi
     /** The model variables, used to keep track of the various state-based variables. */
     public final ModelVariableData clientModelData = new ModelVariableData();
 
-    public TileDynamoMJ(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileDynamoMJ(BlockPos pos, BlockState state) {
+        super(BCEnergyBlocks.tileDynamoMJ, pos, state);
         mjBattery = new MjBattery(MAX_MJ);
         mjConnector = new MjBatteryReceiver(mjBattery);
         mjCaps = new MjCapabilityHelper(mjConnector);

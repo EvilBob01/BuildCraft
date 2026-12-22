@@ -6,6 +6,8 @@
  */
 package buildcraft.builders.tile;
 
+import buildcraft.lib.tile.ITickable;
+import buildcraft.builders.BCBuildersBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.material.Fluid;
 import java.io.IOException;
@@ -117,8 +119,8 @@ public class TileBuilder extends TileBC_Neptune
 
     private boolean isDone = false;
 
-    public TileBuilder(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileBuilder(BlockPos pos, BlockState state) {
+        super(BCBuildersBlocks.tileBuilder, pos, state);
         for (int i = 1; i <= 4; i++) {
             tankManager.add(new Tank("tank" + i, FluidType.BUCKET_VOLUME * 8, this) {
                 @Override

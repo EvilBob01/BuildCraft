@@ -26,8 +26,8 @@ public class BlockMarkerPath extends BlockMarkerBase {
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level worldIn, BlockState state) {
-        return new TileMarkerPath();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileMarkerPath(pos, state);
     }
 
     @Override

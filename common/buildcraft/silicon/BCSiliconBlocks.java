@@ -6,6 +6,8 @@
 
 package buildcraft.silicon;
 
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.IEventBus;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.Block;
 
@@ -33,6 +35,17 @@ public class BCSiliconBlocks {
     public static BlockLaserTable chargingTable;
     public static BlockLaserTable programmingTable;
 
+    public static BlockEntityType<TileLaser> tileLaser;
+    public static BlockEntityType<TileAssemblyTable> tileAssemblyTable;
+    public static BlockEntityType<TileAdvancedCraftingTable> tileAdvancedCraftingTable;
+    public static BlockEntityType<TileIntegrationTable> tileIntegrationTable;
+    public static BlockEntityType<TileChargingTable> tileChargingTable;
+    public static BlockEntityType<TileProgrammingTable_Neptune> tileProgrammingTable;
+
+    public static void init(IEventBus modEventBus) {
+        HELPER.register(modEventBus, BCSiliconBlocks::preInit);
+    }
+
     public static void preInit() {
         laser = HELPER.addBlockAndItem(new BlockLaser(Block.Properties.of(), "block.laser"));
         assemblyTable = createLaserTable(EnumLaserTableType.ASSEMBLY_TABLE, "block.assembly_table");
@@ -43,13 +56,13 @@ public class BCSiliconBlocks {
             programmingTable = createLaserTable(EnumLaserTableType.PROGRAMMING_TABLE, "block.programming_table");
         }
 
-        HELPER.registerTile(TileLaser.class, "tile.laser");
-        HELPER.registerTile(TileAssemblyTable.class, "tile.assembly_table");
-        HELPER.registerTile(TileAdvancedCraftingTable.class, "tile.advanced_crafting_table");
-        HELPER.registerTile(TileIntegrationTable.class, "tile.integration_table");
+        tileLaser = HELPER.registerTile("tile.laser", TileLaser::new, laser);
+        tileAssemblyTable = HELPER.registerTile("tile.assembly_table", TileAssemblyTable::new, assemblyTable);
+        tileAdvancedCraftingTable = HELPER.registerTile("tile.advanced_crafting_table", TileAdvancedCraftingTable::new, advancedCraftingTable);
+        tileIntegrationTable = HELPER.registerTile("tile.integration_table", TileIntegrationTable::new, integrationTable);
         if (BCLib.DEV) {
-            HELPER.registerTile(TileChargingTable.class, "tile.charging_table");
-            HELPER.registerTile(TileProgrammingTable_Neptune.class, "tile.programming_table");
+            tileChargingTable = HELPER.registerTile("tile.charging_table", TileChargingTable::new, chargingTable);
+            tileProgrammingTable = HELPER.registerTile("tile.programming_table", TileProgrammingTable_Neptune::new, programmingTable);
         }
     }
 

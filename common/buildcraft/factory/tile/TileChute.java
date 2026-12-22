@@ -6,6 +6,7 @@
 
 package buildcraft.factory.tile;
 
+import buildcraft.factory.BCFactoryBlocks;
 import net.minecraft.core.HolderLookup;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -65,8 +66,8 @@ public class TileChute extends TileBC_Neptune implements ITickable, IDebuggable 
     private final MjBattery battery = new MjBattery(1 * MjAPI.MJ);
     private int progress = 0;
 
-    public TileChute(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileChute(BlockPos pos, BlockState state) {
+        super(BCFactoryBlocks.tileChute, pos, state);
         caps.addProvider(new MjCapabilityHelper(new MjBatteryReceiver(battery)));
     }
 

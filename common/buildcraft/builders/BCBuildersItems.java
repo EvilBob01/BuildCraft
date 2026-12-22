@@ -4,6 +4,7 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 package buildcraft.builders;
 
+import net.neoforged.bus.api.IEventBus;
 import buildcraft.lib.registry.RegistrationHelper;
 
 import buildcraft.builders.item.ItemFillerPlanner;
@@ -17,6 +18,10 @@ public class BCBuildersItems {
     public static ItemSnapshot snapshot;
     public static ItemSchematicSingle schematicSingle;
     public static ItemFillerPlanner addonFillerPlanner;
+
+    public static void init(IEventBus modEventBus) {
+        HELPER.register(modEventBus, BCBuildersItems::fmlPreInit);
+    }
 
     public static void fmlPreInit() {
         snapshot = HELPER.addItem(new ItemSnapshot("item.snapshot"));

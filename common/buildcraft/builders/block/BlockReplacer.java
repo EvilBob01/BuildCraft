@@ -31,8 +31,8 @@ public class BlockReplacer extends BlockBCTile_Neptune implements IBlockWithFaci
 
     @Nullable
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
-        return new TileReplacer();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileReplacer(pos, state);
     }
 
     @Override

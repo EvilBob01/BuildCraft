@@ -28,8 +28,8 @@ public class BlockZonePlanner extends BlockBCTile_Neptune implements IBlockWithF
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
-        return new TileZonePlanner();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileZonePlanner(pos, state);
     }
 
     @Override

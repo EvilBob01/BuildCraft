@@ -6,13 +6,14 @@
 
 package buildcraft.silicon.tile;
 
+import buildcraft.silicon.BCSiliconBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class TileProgrammingTable_Neptune extends TileLaserTableBase {
-    public TileProgrammingTable_Neptune(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileProgrammingTable_Neptune(BlockPos pos, BlockState state) {
+        super(BCSiliconBlocks.tileProgrammingTable, pos, state);
     }
 
     @Override

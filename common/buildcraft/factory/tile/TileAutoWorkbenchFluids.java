@@ -6,6 +6,7 @@
 
 package buildcraft.factory.tile;
 
+import buildcraft.factory.BCFactoryBlocks;
 import java.util.List;
 import net.minecraft.world.level.material.Fluid;
 
@@ -27,8 +28,8 @@ public class TileAutoWorkbenchFluids extends TileAutoWorkbenchBase implements ID
     private final Tank tank1 = new Tank("tank1", FluidType.BUCKET_VOLUME * 6, this);
     private final Tank tank2 = new Tank("tank2", FluidType.BUCKET_VOLUME * 6, this);
 
-    public TileAutoWorkbenchFluids(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state, 2, 2);
+    public TileAutoWorkbenchFluids(BlockPos pos, BlockState state) {
+        super(BCFactoryBlocks.tileAutoWorkbenchFluids, pos, state, 2, 2);
         tankManager.addAll(tank1, tank2);
         caps.addCapabilityInstance(CapUtil.CAP_FLUIDS, tankManager, EnumPipePart.CENTER);
         caps.addCapabilityInstance(CapUtil.CAP_FLUIDS, tank1, EnumPipePart.DOWN, EnumPipePart.NORTH, EnumPipePart.WEST);

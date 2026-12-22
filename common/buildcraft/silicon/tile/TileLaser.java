@@ -70,8 +70,8 @@ public class TileLaser extends TileBC_Neptune implements ITickable, IDebuggable,
     private long averageClient;
     private final MjBattery battery;
 
-    public TileLaser(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileLaser(BlockPos pos, BlockState state) {
+        super(BCSiliconBlocks.tileLaser, pos, state);
         battery = new MjBattery(1024 * MjAPI.MJ);
         caps.addProvider(new MjCapabilityHelper(new MjBatteryReceiver(battery)));
     }

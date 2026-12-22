@@ -6,6 +6,7 @@
 
 package buildcraft.factory.tile;
 
+import buildcraft.lib.tile.ITickable;
 import java.io.IOException;
 import java.util.Arrays;
 

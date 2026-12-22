@@ -4,6 +4,7 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 package buildcraft.factory;
 
+import net.neoforged.bus.api.IEventBus;
 import buildcraft.lib.BCLib;
 import buildcraft.lib.item.ItemBC_Neptune;
 import buildcraft.lib.registry.RegistrationHelper;
@@ -17,6 +18,10 @@ public class BCFactoryItems {
     public static ItemBC_Neptune plasticSheet;
     public static ItemWaterGel waterGel;
     public static ItemBC_Neptune gelledWater;
+
+    public static void init(IEventBus modEventBus) {
+        HELPER.register(modEventBus, BCFactoryItems::fmlPreInit);
+    }
 
     public static void fmlPreInit() {
         if (BCLib.DEV) {

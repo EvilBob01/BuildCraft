@@ -106,8 +106,8 @@ public class TileDistiller_BC8 extends TileBC_Neptune implements ITickable, IDeb
 
     private long powerAvgClient;
 
-    public TileDistiller_BC8(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileDistiller_BC8(BlockPos pos, BlockState state) {
+        super(BCFactoryBlocks.tileDistiller, pos, state);
         tankIn.setCanDrain(false);
         tankGasOut.setCanFill(false);
         tankLiquidOut.setCanFill(false);

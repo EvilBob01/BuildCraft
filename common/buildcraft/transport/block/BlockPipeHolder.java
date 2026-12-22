@@ -120,8 +120,8 @@ public class BlockPipeHolder extends BlockBCTile_Neptune implements ICustomPaint
     // TODO (Phase 7): createBlockState() / ExtendedBlockState removed; migrate to createBlockStateDefinition()
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
-        return new TilePipeHolder();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TilePipeHolder(pos, state);
     }
 
     @Override

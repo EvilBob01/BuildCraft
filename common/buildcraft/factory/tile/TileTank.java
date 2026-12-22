@@ -6,6 +6,7 @@
 
 package buildcraft.factory.tile;
 
+import buildcraft.factory.BCFactoryBlocks;
 import java.io.IOException;
 import net.minecraft.world.level.material.Fluid;
 import java.util.ArrayDeque;
@@ -69,8 +70,8 @@ public class TileTank extends TileBC_Neptune implements ITickable, IDebuggable, 
 
     private int lastComparatorLevel;
 
-    public TileTank(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        this(type, pos, state, 16 * FluidType.BUCKET_VOLUME);
+    public TileTank(BlockPos pos, BlockState state) {
+        this(BCFactoryBlocks.tileTank, pos, state, 16 * FluidType.BUCKET_VOLUME);
     }
 
     protected TileTank(BlockEntityType<?> type, BlockPos pos, BlockState state, int capacity) {

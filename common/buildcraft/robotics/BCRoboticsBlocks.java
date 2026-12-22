@@ -6,6 +6,8 @@
 
 package buildcraft.robotics;
 
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.IEventBus;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.Block;
 
@@ -19,9 +21,15 @@ public class BCRoboticsBlocks {
 
     public static BlockZonePlanner zonePlanner;
 
+    public static BlockEntityType<TileZonePlanner> tileZonePlanner;
+
+    public static void init(IEventBus modEventBus) {
+        HELPER.register(modEventBus, BCRoboticsBlocks::preInit);
+    }
+
     public static void preInit() {
         zonePlanner = HELPER.addBlockAndItem(new BlockZonePlanner(Block.Properties.of(), "block.zone_planner"));
 
-        HELPER.registerTile(TileZonePlanner.class, "tile.zone_planner");
+        tileZonePlanner = HELPER.registerTile("tile.zone_planner", TileZonePlanner::new, zonePlanner);
     }
 }

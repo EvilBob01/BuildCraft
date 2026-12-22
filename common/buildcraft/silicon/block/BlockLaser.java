@@ -6,6 +6,7 @@
 
 package buildcraft.silicon.block;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,8 +24,8 @@ public class BlockLaser extends BlockBCTile_Neptune implements IBlockWithFacing 
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
-        return new TileLaser();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileLaser(pos, state);
     }
 
     @Override

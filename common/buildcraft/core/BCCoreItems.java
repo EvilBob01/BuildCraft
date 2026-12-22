@@ -4,6 +4,7 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 package buildcraft.core;
 
+import net.neoforged.bus.api.IEventBus;
 import buildcraft.api.items.FluidItemDrops;
 
 import buildcraft.lib.BCLib;
@@ -36,6 +37,10 @@ public class BCCoreItems {
     public static ItemVolumeBox volumeBox;
     public static ItemFragileFluidContainer fragileFluidShard;
     public static ItemGoggles goggles;
+
+    public static void init(IEventBus modEventBus) {
+        HELPER.register(modEventBus, BCCoreItems::preInit);
+    }
 
     public static void preInit() {
         wrench = HELPER.addItem(new ItemWrench_Neptune("item.wrench"));

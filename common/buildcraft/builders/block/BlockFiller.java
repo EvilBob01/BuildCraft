@@ -46,8 +46,8 @@ public class BlockFiller extends BlockBCTile_Neptune implements IBlockWithFacing
     // Others
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
-        return new TileFiller();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileFiller(pos, state);
     }
 
     @Override

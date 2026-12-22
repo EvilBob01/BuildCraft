@@ -4,6 +4,7 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 package buildcraft.builders.tile;
 
+import buildcraft.builders.BCBuildersBlocks;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.ArrayList;
@@ -95,8 +96,8 @@ public class TileElectronicLibrary extends TileBC_Neptune implements ITickable {
     public final DeltaInt deltaProgressUp = deltaManager.addDelta("progressUp", DeltaManager.EnumNetworkVisibility.GUI_ONLY);
     private final Map<Pair<UUID, Snapshot.Key>, List<byte[]>> upSnapshotsParts = new HashMap<>();
 
-    public TileElectronicLibrary(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileElectronicLibrary(BlockPos pos, BlockState state) {
+        super(BCBuildersBlocks.tileElectronicLibrary, pos, state);
     }
 
     @Override

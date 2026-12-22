@@ -124,8 +124,8 @@ public class TilePipeHolder extends TileBC_Neptune implements IPipeHolder, ITick
     private final Set<PipeMessageReceiver> networkGuiUpdates = EnumSet.noneOf(PipeMessageReceiver.class);
     private CompoundTag unknownData;
 
-    public TilePipeHolder(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TilePipeHolder(BlockPos pos, BlockState state) {
+        super(BCTransportBlocks.tilePipeHolder, pos, state);
         for (Direction side : Direction.values()) {
             pluggables.put(side, new PluggableHolder(this, side));
         }

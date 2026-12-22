@@ -26,8 +26,8 @@ public class BlockAutoWorkbenchItems extends BlockBCTile_Neptune {
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
-        return new TileAutoWorkbenchItems();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileAutoWorkbenchItems(pos, state);
     }
 
     @Override

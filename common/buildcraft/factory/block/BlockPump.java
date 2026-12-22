@@ -6,6 +6,7 @@
 
 package buildcraft.factory.block;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -22,7 +23,7 @@ public class BlockPump extends BlockBCTile_Neptune {
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level worldIn, BlockState state) {
-        return new TilePump();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TilePump(pos, state);
     }
 }

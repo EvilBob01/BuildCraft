@@ -8,6 +8,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import javax.annotation.Nullable;
 
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -21,16 +24,34 @@ import net.minecraft.world.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 
+import buildcraft.lib.tile.ITickable;
 import buildcraft.lib.tile.TileBC_Neptune;
 
-public abstract class BlockBCTile_Neptune extends BlockBCBase_Neptune {
+public abstract class BlockBCTile_Neptune extends BlockBCBase_Neptune implements EntityBlock {
     public BlockBCTile_Neptune(BlockBehaviour.Properties props, String id) {
         super(props, id);
     }
 
     @Override
     @Nullable
-    public abstract TileBC_Neptune createTileEntity(Level world, BlockState state);
+    public abstract TileBC_Neptune createTileEntity(BlockPos pos, BlockState state);
+
+    @Override
+    @Nullable
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return createTileEntity(pos, state);
+    }
+
+    /** Ticks on both sides, as 1.12 did: tiles check {@code level.isClientSide} themselves. */
+    @Override
+    @Nullable
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return (tickLevel, pos, tickState, tile) -> {
+            if (tile instanceof ITickable tickable) {
+                tickable.update();
+            }
+        };
+    }
 
     @Override
     public boolean hasTileEntity(BlockState state) {

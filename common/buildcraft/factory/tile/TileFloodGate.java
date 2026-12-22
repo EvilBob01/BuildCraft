@@ -83,8 +83,8 @@ public class TileFloodGate extends TileBC_Neptune implements ITickable, IDebugga
     private int delayIndex = 0;
     private int tick = 0;
 
-    public TileFloodGate(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileFloodGate(BlockPos pos, BlockState state) {
+        super(BCFactoryBlocks.tileFloodGate, pos, state);
         caps.addCapabilityInstance(CapUtil.CAP_FLUIDS, tank, EnumPipePart.VALUES);
         tankManager.add(tank);
     }

@@ -6,15 +6,7 @@
 
 package buildcraft.robotics;
 
-import net.minecraft.world.item.Item;
 
-import net.neoforged.neoforge.registries.RegisterEvent;
-import net.neoforged.bus.api.SubscribeEvent;
 
 public class BCRoboticsItems {
-
-    @SubscribeEvent
-    public static void registerItems(RegisterEvent<Item> event) {
-
-    }
 }

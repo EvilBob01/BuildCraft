@@ -4,6 +4,9 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 package buildcraft.factory;
 
+import buildcraft.factory.tile.TileAutoWorkbenchFluids;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.IEventBus;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.MapColor;
@@ -46,6 +49,20 @@ public class BCFactoryBlocks {
     // public static BlockAutoWorkbenchFluids autoWorkbenchFluids;
     public static BlockWaterGel waterGel;
 
+    public static BlockEntityType<TileAutoWorkbenchItems> tileAutoWorkbenchItems;
+    public static BlockEntityType<TileMiningWell> tileMiningWell;
+    public static BlockEntityType<TilePump> tilePump;
+    public static BlockEntityType<TileFloodGate> tileFloodGate;
+    public static BlockEntityType<TileTank> tileTank;
+    public static BlockEntityType<TileChute> tileChute;
+    public static BlockEntityType<TileDistiller_BC8> tileDistiller;
+    public static BlockEntityType<TileHeatExchange> tileHeatExchange;
+    public static BlockEntityType<TileAutoWorkbenchFluids> tileAutoWorkbenchFluids;
+
+    public static void init(IEventBus modEventBus) {
+        HELPER.register(modEventBus, BCFactoryBlocks::fmlPreInit);
+    }
+
     public static void fmlPreInit() {
         autoWorkbenchItems = HELPER.addBlockAndItem(new BlockAutoWorkbenchItems(Block.Properties.of(), "block.autoworkbench.item"));
         miningWell = HELPER.addBlockAndItem(new BlockMiningWell(Block.Properties.of(), "block.mining_well"));
@@ -58,13 +75,13 @@ public class BCFactoryBlocks {
         heatExchange = HELPER.addBlockAndItem(new BlockHeatExchange(Block.Properties.of(), "block.heat_exchange"));
         waterGel = HELPER.addBlock(new BlockWaterGel(BlockBehaviour.Properties.of(), "block.water_gel"));
 
-        HELPER.registerTile(TileAutoWorkbenchItems.class, "tile.autoworkbench.item");
-        HELPER.registerTile(TileMiningWell.class, "tile.mining_well");
-        HELPER.registerTile(TilePump.class, "tile.pump");
-        HELPER.registerTile(TileFloodGate.class, "tile.flood_gate");
-        HELPER.registerTile(TileTank.class, "tile.tank");
-        HELPER.registerTile(TileChute.class, "tile.chute");
-        HELPER.registerTile(TileDistiller_BC8.class, "tile.distiller");
-        HELPER.registerTile(TileHeatExchange.class, "tile.heat_exchange");
+        tileAutoWorkbenchItems = HELPER.registerTile("tile.autoworkbench.item", TileAutoWorkbenchItems::new, autoWorkbenchItems);
+        tileMiningWell = HELPER.registerTile("tile.mining_well", TileMiningWell::new, miningWell);
+        tilePump = HELPER.registerTile("tile.pump", TilePump::new, pump);
+        tileFloodGate = HELPER.registerTile("tile.flood_gate", TileFloodGate::new, floodGate);
+        tileTank = HELPER.registerTile("tile.tank", TileTank::new, tank);
+        tileChute = HELPER.registerTile("tile.chute", TileChute::new, chute);
+        tileDistiller = HELPER.registerTile("tile.distiller", TileDistiller_BC8::new, distiller);
+        tileHeatExchange = HELPER.registerTile("tile.heat_exchange", TileHeatExchange::new, heatExchange);
     }
 }

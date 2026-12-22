@@ -19,6 +19,8 @@ import buildcraft.api.transport.pipe.PipeDefinition.IPipeLoader;
 import buildcraft.api.transport.pipe.PipeDefinition.PipeDefinitionBuilder;
 import buildcraft.api.transport.pipe.PipeFlowType;
 
+import net.neoforged.bus.api.IEventBus;
+
 import buildcraft.transport.pipe.PipeRegistry;
 import buildcraft.transport.pipe.behaviour.PipeBehaviourClay;
 import buildcraft.transport.pipe.behaviour.PipeBehaviourCobble;
@@ -102,6 +104,11 @@ public class BCTransportPipes {
     public static PipeDefinition daizuliItem;
     public static PipeDefinition emzuliItem;
     public static PipeDefinition stripesItem;
+
+    public static void init(IEventBus modEventBus) {
+        preInit();
+        PipeRegistry.INSTANCE.register(modEventBus);
+    }
 
     public static void preInit() {
         DefinitionBuilder builder = new DefinitionBuilder();

@@ -7,7 +7,9 @@
 package buildcraft.core.block;
 
 import java.util.List;
-import java.util.function.Supplier;
+import java.util.function.BiFunction;
+
+import net.minecraft.world.level.block.EntityBlock;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -24,7 +26,7 @@ import buildcraft.api.properties.BuildCraftProperties;
 import buildcraft.lib.block.BlockBCBase_Neptune;
 import buildcraft.lib.misc.data.XorShift128Random;
 
-public class BlockSpring extends BlockBCBase_Neptune {
+public class BlockSpring extends BlockBCBase_Neptune implements EntityBlock {
     public static final Property<EnumSpring> SPRING_TYPE = BuildCraftProperties.SPRING_TYPE;
 
     public static final XorShift128Random rand = new XorShift128Random();
@@ -47,10 +49,10 @@ public class BlockSpring extends BlockBCBase_Neptune {
     }
 
     @Override
-    public BlockEntity createTileEntity(Level world, BlockState state) {
-        Supplier<BlockEntity> constructor = state.getValue(SPRING_TYPE).tileConstructor;
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        BiFunction<BlockPos, BlockState, BlockEntity> constructor = state.getValue(SPRING_TYPE).tileConstructor;
         if (constructor != null) {
-            return constructor.get();
+            return constructor.apply(pos, state);
         }
         return null;
     }

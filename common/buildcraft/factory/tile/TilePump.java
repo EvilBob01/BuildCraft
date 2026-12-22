@@ -116,7 +116,8 @@ public class TilePump extends TileMiner {
     @Nullable
     private BlockPos oilSpringPos;
 
-    public TilePump() {
+    public TilePump(BlockPos pos, BlockState state) {
+        super(BCFactoryBlocks.tilePump, pos, state);
         tank.setCanFill(false);
         tankManager.add(tank);
         caps.addCapabilityInstance(CapUtil.CAP_FLUIDS, tank, EnumPipePart.VALUES);

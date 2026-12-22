@@ -29,8 +29,8 @@ public class BlockDynamoMJ extends BlockBCTile_Neptune implements ICustomRotatio
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
-        return new TileDynamoMJ();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileDynamoMJ(pos, state);
     }
 
     @Override

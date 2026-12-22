@@ -6,6 +6,7 @@
 
 package buildcraft.energy.tile;
 
+import buildcraft.energy.BCEnergyBlocks;
 import net.minecraft.core.HolderLookup;
 import java.io.IOException;
 import java.util.LinkedHashMap;
@@ -61,8 +62,8 @@ public class TileEngineRF extends TileEngineBase_BC8 {
     int currentRF;
     public final ItemHandlerSimple invUpgrades;
 
-    public TileEngineRF(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileEngineRF(BlockPos pos, BlockState state) {
+        super(BCEnergyBlocks.tileEngineRF, pos, state);
         caps.addCapabilityInstance(Capabilities.EnergyStorage.BLOCK, new Rf(), EnumPipePart.VALUES);
         invUpgrades = itemManager.addInvHandler("upgrades", 4, this::isValidUpgrade, StackInsertionFunction.getInsertionFunction(1), EnumAccess.NONE);
     }

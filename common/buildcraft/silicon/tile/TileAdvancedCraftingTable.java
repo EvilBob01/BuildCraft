@@ -6,6 +6,7 @@
 
 package buildcraft.silicon.tile;
 
+import buildcraft.silicon.BCSiliconBlocks;
 import java.io.IOException;
 
 import javax.annotation.Nonnull;
@@ -40,8 +41,8 @@ public class TileAdvancedCraftingTable extends TileLaserTableBase implements IAu
 
     public ItemStack resultClient = ItemStack.EMPTY;
 
-    public TileAdvancedCraftingTable(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileAdvancedCraftingTable(BlockPos pos, BlockState state) {
+        super(BCSiliconBlocks.tileAdvancedCraftingTable, pos, state);
         invBlueprint = itemManager.addInvHandler("blueprint", 3 * 3, EnumAccess.PHANTOM);
         invMaterials = itemManager.addInvHandler("materials", 5 * 3, EnumAccess.INSERT, EnumPipePart.VALUES);
         invResults = itemManager.addInvHandler("result", 3 * 3, EnumAccess.EXTRACT, EnumPipePart.VALUES);

@@ -6,6 +6,7 @@
 
 package buildcraft.energy.tile;
 
+import buildcraft.energy.BCEnergyBlocks;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.minecraft.core.HolderLookup;
@@ -81,8 +82,8 @@ public class TileEngineIron_BC8 extends TileEngineBase_BC8 {
     private double residueAmount = 0;
     private IFuel currentFuel;
 
-    public TileEngineIron_BC8(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TileEngineIron_BC8(BlockPos pos, BlockState state) {
+        super(BCEnergyBlocks.tileEngineIron, pos, state);
         tankManager.addAll(tankFuel, tankCoolant, tankResidue);
 
         // TODO: Auto list of example fuels!

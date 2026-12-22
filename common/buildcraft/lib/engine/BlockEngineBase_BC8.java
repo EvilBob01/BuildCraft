@@ -11,7 +11,6 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.function.Supplier;
 
 import javax.annotation.Nonnull;
 
@@ -22,6 +21,7 @@ import buildcraft.lib.misc.BlockFaceShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
@@ -37,7 +37,7 @@ import buildcraft.lib.tile.TileBC_Neptune;
 
 public abstract class BlockEngineBase_BC8<E extends Enum<E> & IEngineType> extends BlockBCTile_Neptune
     implements ICustomRotationHandler {
-    private final Map<E, Supplier<? extends TileEngineBase_BC8>> engineTileConstructors =
+    private final Map<E, BlockEntityType.BlockEntitySupplier<? extends TileEngineBase_BC8>> engineTileConstructors =
         new EnumMap<>(getEngineProperty().getValueClass());
 
     public BlockEngineBase_BC8(BlockBehaviour.Properties props, String id) {
@@ -46,7 +46,7 @@ public abstract class BlockEngineBase_BC8<E extends Enum<E> & IEngineType> exten
 
     // Engine directly related methods
 
-    public void registerEngine(E type, Supplier<? extends TileEngineBase_BC8> constructor) {
+    public void registerEngine(E type, BlockEntityType.BlockEntitySupplier<? extends TileEngineBase_BC8> constructor) {
         if (RegistryConfig.isEnabled("engines", this.id + "/" + type.name().toLowerCase(Locale.ROOT),
             getUnlocalizedName(type))) {
             engineTileConstructors.put(type, constructor);
@@ -106,15 +106,13 @@ public abstract class BlockEngineBase_BC8<E extends Enum<E> & IEngineType> exten
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
         E engineType = state.getValue(getEngineProperty());
-        Supplier<? extends TileEngineBase_BC8> constructor = engineTileConstructors.get(engineType);
+        BlockEntityType.BlockEntitySupplier<? extends TileEngineBase_BC8> constructor = engineTileConstructors.get(engineType);
         if (constructor == null) {
             return null;
         }
-        TileEngineBase_BC8 tile = constructor.get();
-        tile.setLevel(world);
-        return tile;
+        return constructor.create(pos, state);
     }
 
     @Override

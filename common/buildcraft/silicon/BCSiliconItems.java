@@ -6,6 +6,7 @@
 
 package buildcraft.silicon;
 
+import net.neoforged.bus.api.IEventBus;
 import buildcraft.api.facades.FacadeAPI;
 
 import buildcraft.lib.item.ItemPluggableSimple;
@@ -30,6 +31,10 @@ public class BCSiliconItems {
     public static ItemPluggableSimple plugLightSensor;
     public static ItemPluggableSimple plugTimer;
     public static ItemPluggableFacade plugFacade;
+
+    public static void init(IEventBus modEventBus) {
+        HELPER.register(modEventBus, BCSiliconItems::preInit);
+    }
 
     public static void preInit() {
         redstoneChipset = HELPER.addItem(new ItemRedstoneChipset("item.redstone_chipset"));

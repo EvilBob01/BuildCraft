@@ -1,5 +1,6 @@
 package buildcraft.core.tile;
 
+import buildcraft.core.BCCoreBlocks;
 import net.minecraft.core.HolderLookup;
 import java.util.List;
 
@@ -28,8 +29,8 @@ public class TilePowerConsumerTester extends TileBC_Neptune implements IMjReceiv
     private long lastTickReceived;
     private long totalReceived;
 
-    public TilePowerConsumerTester(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public TilePowerConsumerTester(BlockPos pos, BlockState state) {
+        super(BCCoreBlocks.tilePowerConsumerTester, pos, state);
         caps.addProvider(mjCaps);
     }
 

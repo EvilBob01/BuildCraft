@@ -126,8 +126,8 @@ public class BlockHeatExchange extends BlockBCTile_Neptune implements ICustomPip
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
-        return new TileHeatExchange();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileHeatExchange(pos, state);
     }
 
     @Override

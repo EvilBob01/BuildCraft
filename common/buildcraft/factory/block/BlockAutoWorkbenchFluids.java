@@ -28,8 +28,8 @@ public class BlockAutoWorkbenchFluids extends BlockBCTile_Neptune {
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
-        return new TileAutoWorkbenchFluids();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileAutoWorkbenchFluids(pos, state);
     }
 
     @Override

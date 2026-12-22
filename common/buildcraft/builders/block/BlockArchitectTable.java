@@ -40,8 +40,8 @@ public class BlockArchitectTable extends BlockBCTile_Neptune implements IBlockWi
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
-        return new TileArchitectTable();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileArchitectTable(pos, state);
     }
 
     @Override

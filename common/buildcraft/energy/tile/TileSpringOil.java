@@ -22,9 +22,14 @@ import buildcraft.api.tiles.IDebuggable;
 import buildcraft.lib.misc.AdvancementUtil;
 
 import buildcraft.core.tile.ITileOilSpring;
+import buildcraft.energy.BCEnergyBlocks;
 
 // We don't extend TileBC here because we have no need of any of its functions.
 public class TileSpringOil extends BlockEntity implements IDebuggable, ITileOilSpring {
+
+    public TileSpringOil(BlockPos pos, BlockState state) {
+        super(BCEnergyBlocks.tileSpringOil, pos, state);
+    }
 
     private static final ResourceLocation ADVANCEMENT_PUMP_LARGE_OIL_WELL = ResourceLocation.parse(
         "buildcraftfactory:black_gold"

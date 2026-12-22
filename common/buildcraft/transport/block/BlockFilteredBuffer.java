@@ -27,8 +27,8 @@ public class BlockFilteredBuffer extends BlockBCTile_Neptune {
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(Level world, BlockState state) {
-        return new TileFilteredBuffer();
+    public TileBC_Neptune createTileEntity(BlockPos pos, BlockState state) {
+        return new TileFilteredBuffer(pos, state);
     }
 
     @Override

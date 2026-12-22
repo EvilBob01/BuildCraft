@@ -49,11 +49,11 @@ public class BCTransport {
         tabPipes = CreativeTabManager.createTab("buildcraft.pipes");
         tabPlugs = CreativeTabManager.createTab("buildcraft.plugs");
 
-        BCTransportRegistries.init(modEventBus);
+        BCTransportRegistries.preInit();
         BCTransportConfig.preInit();
         BCTransportBlocks.init(modEventBus);
         BCTransportPipes.init(modEventBus);
-        BCTransportPlugs.init(modEventBus);
+        BCTransportPlugs.preInit();
         BCTransportItems.init(modEventBus);
         BCTransportStatements.preInit();
 
