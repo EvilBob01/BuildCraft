@@ -265,7 +265,7 @@ public abstract class Snapshot {
         @SuppressWarnings("WeakerAccess")
         public Header(PacketBufferBC buffer) {
             key = new Key(buffer);
-            owner = buffer.readUniqueId();
+            owner = buffer.readUUID();
             created = new Date(buffer.readLong());
             name = buffer.readString();
         }
@@ -281,7 +281,7 @@ public abstract class Snapshot {
 
         public void writeToByteBuf(PacketBufferBC buffer) {
             key.writeToByteBuf(buffer);
-            buffer.writeUniqueId(owner);
+            buffer.writeUUID(owner);
             buffer.writeLong(created.getTime());
             buffer.writeUtf(name);
         }

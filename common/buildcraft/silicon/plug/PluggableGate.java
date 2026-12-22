@@ -263,19 +263,19 @@ public class PluggableGate extends PipePluggable implements IWireEmitter {
 
             logic.readConfigData(stored);
 
-            player.sendStatusMessage(new TextComponentTranslation("chat.gateCopier.gatePasted"), true);
+            player.displayClientMessage(Component.translatable("chat.gateCopier.gatePasted"), true);
 
         } else {
             stored = logic.writeToNbt();
             stored.remove("wireBroadcasts");
 
             if (stored.getSize() == 1) {
-                player.sendStatusMessage(new TextComponentTranslation("chat.gateCopier.noInformation"), true);
+                player.displayClientMessage(Component.translatable("chat.gateCopier.noInformation"), true);
                 return false;
             }
 
             ItemGateCopier.setCopiedGateData(stack, stored);
-            player.sendStatusMessage(new TextComponentTranslation("chat.gateCopier.gateCopied"), true);
+            player.displayClientMessage(Component.translatable("chat.gateCopier.gateCopied"), true);
         }
 
         return true;

@@ -164,15 +164,15 @@ public class TileBuilder extends TileBC_Neptune
     }
 
     @Override
-    public void validate() {
-        super.validate();
+    public void clearRemoved() {
+        super.clearRemoved();
         templateBuilder.validate();
         blueprintBuilder.validate();
     }
 
     @Override
-    public void invalidate() {
-        super.invalidate();
+    public void setRemoved() {
+        super.setRemoved();
         templateBuilder.invalidate();
         blueprintBuilder.invalidate();
     }

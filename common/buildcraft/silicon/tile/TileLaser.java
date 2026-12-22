@@ -284,16 +284,16 @@ public class TileLaser extends TileBC_Neptune implements ITickable, IDebuggable,
     }
 
     @Override
-    public void validate() {
-        super.validate();
+    public void clearRemoved() {
+        super.clearRemoved();
         if (!level.isClientSide) {
             LocalBlockUpdateNotifier.instance(level).registerSubscriberForUpdateNotifications(this);
         }
     }
 
     @Override
-    public void invalidate() {
-        super.invalidate();
+    public void setRemoved() {
+        super.setRemoved();
         if (!level.isClientSide) {
             LocalBlockUpdateNotifier.instance(level).removeSubscriberFromUpdateNotifications(this);
         }

@@ -120,16 +120,16 @@ public class TileMiningWell extends TileMiner {
     }
 
     @Override
-    public void validate() {
-        super.validate();
+    public void clearRemoved() {
+        super.clearRemoved();
         if (!level.isClientSide) {
             level.addEventListener(worldEventListener);
         }
     }
 
     @Override
-    public void invalidate() {
-        super.invalidate();
+    public void setRemoved() {
+        super.setRemoved();
         if (!level.isClientSide) {
             level.removeEventListener(worldEventListener);
             if (currentPos != null) {

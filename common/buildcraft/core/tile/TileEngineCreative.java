@@ -131,8 +131,8 @@ public class TileEngineCreative extends TileEngineBase_BC8 {
             if (!level.isClientSide) {
                 currentOutputIndex++;
                 currentOutputIndex %= outputs.length;
-                player.sendStatusMessage(
-                    new TextComponentTranslation("chat.pipe.power.iron.mode", outputs[currentOutputIndex]), true);
+                player.displayClientMessage(
+                    Component.translatable("chat.pipe.power.iron.mode", outputs[currentOutputIndex]), true);
                 sendNetworkUpdate(NET_RENDER_DATA);
             }
             return true;

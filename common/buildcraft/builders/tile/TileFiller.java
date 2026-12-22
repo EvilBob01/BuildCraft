@@ -219,14 +219,14 @@ public class TileFiller extends TileBC_Neptune
     }
 
     @Override
-    public void validate() {
-        super.validate();
+    public void clearRemoved() {
+        super.clearRemoved();
         builder.validate();
     }
 
     @Override
-    public void invalidate() {
-        super.invalidate();
+    public void setRemoved() {
+        super.setRemoved();
         builder.invalidate();
     }
 
@@ -250,7 +250,7 @@ public class TileFiller extends TileBC_Neptune
                 buffer.writeBoolean(markerBox);
                 buffer.writeBoolean(addon != null);
                 if (addon != null) {
-                    buffer.writeUniqueId(addon.volumeBox.id);
+                    buffer.writeUUID(addon.volumeBox.id);
                     buffer.writeEnumValue(addon.getSlot());
                 }
             } else if (id == NET_CAN_EXCAVATE) {
@@ -282,7 +282,7 @@ public class TileFiller extends TileBC_Neptune
                 box.readData(buffer);
                 markerBox = buffer.readBoolean();
                 if (buffer.readBoolean()) {
-                    UUID volumeBoxId = buffer.readUniqueId();
+                    UUID volumeBoxId = buffer.readUUID();
                     VolumeBox volumeBox = level.isClientSide
                         ?
                         ClientVolumeBoxes.INSTANCE.volumeBoxes.stream()

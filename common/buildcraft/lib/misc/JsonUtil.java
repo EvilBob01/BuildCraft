@@ -253,7 +253,7 @@ public class JsonUtil {
             } else {
                 args = new String[0];
             }
-            return new TextComponentTranslation(localePrefix + str, args);
+            return Component.translatable(localePrefix + str, args);
         } else if (json.has(subPrefix + "_raw")) {
             return new TextComponentString(GsonHelper.getAsString(json, subPrefix + "_raw"));
         } else {

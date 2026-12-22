@@ -235,7 +235,7 @@ public class TileElectronicLibrary extends TileBC_Neptune implements ITickable {
 
                             private void write(boolean last) throws IOException {
                                 MessageManager.sendToServer(createMessage(NET_UP, localBuffer -> {
-                                    localBuffer.writeUniqueId(ctx.getClientHandler().getGameProfile().getId());
+                                    localBuffer.writeUUID(ctx.getClientHandler().getGameProfile().getId());
                                     selected.writeToByteBuf(localBuffer);
                                     localBuffer.writeBoolean(last);
                                     localBuffer.writeByteArray(buf);
@@ -275,7 +275,7 @@ public class TileElectronicLibrary extends TileBC_Neptune implements ITickable {
         }
         if (side == Dist.DEDICATED_SERVER) {
             if (id == NET_UP) {
-                UUID playerId = buffer.readUniqueId();
+                UUID playerId = buffer.readUUID();
                 Snapshot.Key key = new Snapshot.Key(buffer);
                 Pair<UUID, Snapshot.Key> pair = Pair.of(playerId, key);
                 boolean last = buffer.readBoolean();
