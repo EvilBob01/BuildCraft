@@ -215,7 +215,7 @@ public class TileDynamoMJ extends TileBC_Neptune implements ITickable, IEngineLi
 
     protected Biome getBiome() {
         // TODO: Cache this!
-        return level.getBiome(getBlockPos());
+        return level.getBiome(getBlockPos()).value();
     }
 
     /** @return The heat of the current biome, in celsius. */

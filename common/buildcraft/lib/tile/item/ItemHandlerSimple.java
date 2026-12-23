@@ -140,7 +140,7 @@ public class ItemHandlerSimple extends AbstractInvItemTransactor
                 // We have a bad inserter or checker, as they should not be conflicting
                 CrashReport report = new CrashReport("Inserting an item (buildcraft:ItemHandlerSimple)",
                     new IllegalStateException("Conflicting Insertion!"));
-                CrashReportCategory cat = report.makeCategory("Inventory details");
+                CrashReportCategory cat = report.addCategory("Inventory details");
                 cat.setDetail("Existing Item", current);
                 cat.setDetail("Inserting Item", stack);
                 cat.setDetail("To Set", result.toSet);
@@ -148,7 +148,7 @@ public class ItemHandlerSimple extends AbstractInvItemTransactor
                 cat.setDetail("Slot", slot);
                 cat.setDetail("Checker", checker.getClass());
                 cat.setDetail("Inserter", inserter.getClass());
-                throw new ReportedException(report);
+                throw new net.minecraft.ReportedException(report);
             } else if (!simulate) {
                 setStackInternal(slot, result.toSet);
                 if (callback != null) {

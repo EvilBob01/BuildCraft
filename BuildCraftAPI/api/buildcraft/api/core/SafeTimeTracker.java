@@ -44,7 +44,7 @@ public class SafeTimeTracker {
             return false;
         }
 
-        long currentTime = world.getTotalWorldTime();
+        long currentTime = world.getGameTime();
 
         if (currentTime < lastMark) {
             lastMark = currentTime;

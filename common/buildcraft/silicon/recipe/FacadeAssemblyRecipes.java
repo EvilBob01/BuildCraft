@@ -129,8 +129,8 @@ public class FacadeAssemblyRecipes extends AssemblyRecipe implements IRecipeView
     public Set<IngredientStack> getInputsFor(@Nonnull ItemStack output) {
         FacadePhasedState state = ItemPluggableFacade.getStates(output).getCurrentStateForStack();
         ItemStack stateRequirement = state.stateInfo.requiredStack;
-        IngredientStack ingredientType = new IngredientStack(Ingredient.fromStacks(stateRequirement));
-        IngredientStack ingredientBase = new IngredientStack(Ingredient.fromStacks(baseRequirementStack()), 3);
+        IngredientStack ingredientType = new IngredientStack(net.minecraft.world.item.crafting.Ingredient.of(stateRequirement));
+        IngredientStack ingredientBase = new IngredientStack(net.minecraft.world.item.crafting.Ingredient.of(baseRequirementStack()), 3);
 
         return ImmutableSet.of(ingredientType, ingredientBase);
     }

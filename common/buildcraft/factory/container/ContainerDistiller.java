@@ -35,8 +35,8 @@ public class ContainerDistiller extends ContainerBCTile<TileDistiller_BC8> {
         // The only slots are player slots -- try to interact with the tank
 
         if (!player.level().isClientSide) {
-            Slot slot = inventorySlots.get(index);
-            ItemStack stack = slot.getStack();
+            Slot slot = this.slots.get(index);
+            ItemStack stack = slot.getItem();
             ItemStack original = stack.copy();
             stack = tile.tankIn.transferStackToTank(this, stack);
             if (!ItemStack.isSameItemSameComponents(stack, original)) {
