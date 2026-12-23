@@ -73,7 +73,7 @@ public class BCTransport {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(BCTransportRegistries::commonSetup);
+        event.enqueueWork(BCTransportRegistries::init);
     }
 
     private void loadComplete(FMLLoadCompleteEvent event) {

@@ -377,7 +377,7 @@ public class TileQuarry extends TileBC_Neptune implements IDebuggable, IChunkLoa
             return true;
         }
         Fluid fluid = BlockUtil.getFluidWithFlowing(level, blockPos);
-        return fluid != null && fluid.getViscosity() <= 1000;
+        return fluid != null && fluid.getFluidType().getViscosity() <= 1000;
     }
 
     private boolean canMoveDownTo(BlockPos blockPos) {

@@ -117,14 +117,14 @@ public class ItemPluggableFacade extends ItemBC_Neptune implements IItemPluggabl
         if (stone != null) {
             FacadePhasedState[] states = { //
                 FacadeStateManager.getInfoForBlock(Blocks.STONE).createPhased(null), //
-                FacadeStateManager.getInfoForBlock(Blocks.PLANKS).createPhased(DyeColor.RED), //
-                FacadeStateManager.getInfoForBlock(Blocks.LOG).createPhased(DyeColor.CYAN),//
+                FacadeStateManager.getInfoForBlock(Blocks.OAK_PLANKS).createPhased(DyeColor.RED), //
+                FacadeStateManager.getInfoForBlock(Blocks.OAK_LOG).createPhased(DyeColor.CYAN),//
             };
             FacadeInstance inst = new FacadeInstance(states, false);
             subItems.add(createItemStack(inst));
 
             for (FacadeBlockStateInfo info : FacadeStateManager.validFacadeStates.values()) {
-                if (!BuiltInRegistries.BLOCK.getKey(info.state.getBlock() != null)) {
+                if (!BuiltInRegistries.BLOCK.containsValue(info.state.getBlock())) {
                     // Forge can de-register blocks if the server a client is connected to
                     // doesn't have the mods that created them.
                     continue;

@@ -53,8 +53,8 @@ public class ItemSchematicSingle extends ItemBC_Neptune {
     }
 
     @Override
-    public int getItemStackLimit(ItemStack stack) {
-        return !stack.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA) ? 16 : super.getItemStackLimit(stack);
+    public int getMaxStackSize(ItemStack stack) {
+        return !stack.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA) ? 16 : super.getMaxStackSize(stack);
     }
 
     // @Override

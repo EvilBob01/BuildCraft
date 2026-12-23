@@ -104,10 +104,10 @@ public class JsonUtil {
     };
 
     private static JsonSyntaxException failAndListFluids(String name) {
-        Set<String> knownFluids = FluidRegistry.getRegisteredFluids().keySet();
+        Set<ResourceLocation> knownFluids = BuiltInRegistries.FLUID.keySet();
         String msg = "Unknown fluid '" + name + "'.";
         msg += "\nKnown types:";
-        for (String known : new TreeSet<>(knownFluids)) {
+        for (ResourceLocation known : new TreeSet<>(knownFluids)) {
             msg += "\n   " + known;
         }
         throw new JsonSyntaxException(msg);

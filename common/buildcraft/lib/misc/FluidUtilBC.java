@@ -6,6 +6,7 @@
 
 package buildcraft.lib.misc;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.material.Fluid;
 import java.util.ArrayList;
 import java.util.List;
@@ -95,7 +96,7 @@ public class FluidUtilBC {
         if (a == null || b == null) {
             return a == b;
         }
-        return a.getName().equals(b.getName());
+        return BuiltInRegistries.FLUID.getKey(a).equals(BuiltInRegistries.FLUID.getKey(b));
     }
 
     /** @return The fluidstack that was moved, or null if no fluid was moved. */

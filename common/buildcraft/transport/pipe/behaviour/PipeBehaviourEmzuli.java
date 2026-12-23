@@ -210,7 +210,7 @@ public class PipeBehaviourEmzuli extends PipeBehaviourWood {
         if (EntityUtil.getWrenchHand(player) != null) {
             return super.onPipeActivate(player, trace, hitX, hitY, hitZ, part);
         }
-        if (player.isServerWorld()) {
+        if (!player.level().isClientSide) {
             BCTransportGuis.PIPE_EMZULI.openGui(player, pipe.getHolder().getPipePos());
         }
         return true;

@@ -29,7 +29,11 @@ public class ItemWrench_Neptune extends ItemBC_Neptune implements IToolWrench {
 
     public ItemWrench_Neptune(String id) {
         super(id);
-        setMaxStackSize(1);
+    }
+
+    @Override
+    public int getMaxStackSize(ItemStack stack) {
+        return 1;
     }
 
     @Override
@@ -40,7 +44,7 @@ public class ItemWrench_Neptune extends ItemBC_Neptune implements IToolWrench {
     @Override
     public void wrenchUsed(Player player, InteractionHand hand, ItemStack wrench, BlockHitResult rayTrace) {
         AdvancementUtil.unlockAdvancement(player, ADVANCEMENT);
-        player.swingArm(hand);
+        player.swing(hand);
     }
 
     @Override

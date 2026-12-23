@@ -171,24 +171,26 @@ public class WorldSavedDataWireSystems extends SavedData {
                 return newPowered;
             });
         }
-        world.getPlayers(ServerPlayer.class, Predicates.alwaysTrue()).forEach(player -> {
-            Map<Integer, WireSystem> changedWires = this.wireSystems.keySet().stream()
-                    .filter(wireSystem -> wireSystem.isPlayerWatching(player) && (structureChanged || changedPlayers.contains(player)))
-                    .collect(Collectors.toMap(ws -> ws.networkId, Function.identity()));
-            if(!changedWires.isEmpty()) {
-                MessageManager.sendTo(new MessageWireSystems(changedWires), player);
-            }
-            Map<Integer, Boolean> hashesPowered = this.wireSystems.entrySet().stream()
-                    .filter(systemPower ->
-                            systemPower.getKey().isPlayerWatching(player) &&
-                                    (structureChanged || changedSystems.contains(systemPower.getKey()) || changedPlayers.contains(player))
-                    )
-                    .map(systemPowered -> Pair.of(systemPowered.getKey().networkId, systemPowered.getValue()))
-                    .collect(Collectors.toMap(Pair::getLeft, Pair::getRight));
-            if(!hashesPowered.isEmpty()) {
-                MessageManager.sendTo(new MessageWireSystemsPowered(hashesPowered), player);
-            }
-        });
+        if(world instanceof ServerLevel serverLevel) {
+            serverLevel.getPlayers(Predicates.alwaysTrue()).forEach(player -> {
+                Map<Integer, WireSystem> changedWires = this.wireSystems.keySet().stream()
+                        .filter(wireSystem -> wireSystem.isPlayerWatching(player) && (structureChanged || changedPlayers.contains(player)))
+                        .collect(Collectors.toMap(ws -> ws.networkId, Function.identity()));
+                if(!changedWires.isEmpty()) {
+                    MessageManager.sendTo(new MessageWireSystems(changedWires), player);
+                }
+                Map<Integer, Boolean> hashesPowered = this.wireSystems.entrySet().stream()
+                        .filter(systemPower ->
+                                systemPower.getKey().isPlayerWatching(player) &&
+                                        (structureChanged || changedSystems.contains(systemPower.getKey()) || changedPlayers.contains(player))
+                        )
+                        .map(systemPowered -> Pair.of(systemPowered.getKey().networkId, systemPowered.getValue()))
+                        .collect(Collectors.toMap(Pair::getLeft, Pair::getRight));
+                if(!hashesPowered.isEmpty()) {
+                    MessageManager.sendTo(new MessageWireSystemsPowered(hashesPowered), player);
+                }
+            });
+        }
         if(structureChanged || !changedSystems.isEmpty()) {
             setDirty();
         }

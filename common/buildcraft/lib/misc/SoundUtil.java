@@ -50,7 +50,7 @@ public class SoundUtil {
     }
 
     public static void playChangeColour(Level world, BlockPos pos, @Nullable DyeColor colour) {
-        SoundType soundType = SoundType.SLIME;
+        SoundType soundType = SoundType.SLIME_BLOCK;
         final SoundEvent soundEvent;
         if (colour == null) {
             soundEvent = SoundEvents.BUCKET_EMPTY;

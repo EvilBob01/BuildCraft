@@ -1,5 +1,6 @@
 package buildcraft.energy.tile;
 
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.HolderLookup;
 import java.util.List;
 import java.util.Map;

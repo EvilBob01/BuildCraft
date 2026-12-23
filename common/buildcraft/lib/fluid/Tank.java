@@ -256,7 +256,7 @@ public class Tank extends FluidTank implements IFluidHandlerAdv {
     public String getDebugString() {
         FluidStack f = getFluidForRender();
         if (f == null) f = getFluid();
-        return (f == null ? 0 : f.getAmount()) + " / " + capacity + " mB of " + (f != null ? f.getFluid().getName() : "n/a");
+        return (f == null ? 0 : f.getAmount()) + " / " + capacity + " mB of " + (f != null ? f.getHoverName().getString() : "n/a");
     }
 
     public void onGuiClicked(ContainerBC_Neptune container) {
@@ -267,7 +267,6 @@ public class Tank extends FluidTank implements IFluidHandlerAdv {
         }
         ItemStack stack = transferStackToTank(container, held);
         player.containerMenu.setCarried(stack);
-        ((ServerPlayer) player).updateHeldItem();
         player.inventoryMenu.broadcastChanges();
         if (player.containerMenu != player.inventoryMenu) {
             player.containerMenu.broadcastChanges();

@@ -52,7 +52,7 @@ public class SingleUseTank extends Tank {
         if (fluid == null) {
             this.acceptedFluid = null;
         } else {
-            this.acceptedFluid = fluid.copyWithAmount(1);
+            this.acceptedFluid = new FluidStack(fluid, 1);
         }
     }
 

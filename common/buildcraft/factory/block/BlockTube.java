@@ -23,8 +23,7 @@ public class BlockTube extends BlockBCBase_Neptune {
     private static final AABB BOUNDING_BOX = new AABB(4 / 16D, 0 / 16D, 4 / 16D, 12 / 16D, 16 / 16D, 12 / 16D);
 
     public BlockTube(BlockBehaviour.Properties props, String id) {
-        super(props, id);
-        setBlockUnbreakable();
+        super(props.strength(-1.0F, 3600000.0F), id);
     }
 
     @Override

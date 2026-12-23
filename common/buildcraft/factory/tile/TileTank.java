@@ -401,7 +401,7 @@ public class TileTank extends TileBC_Neptune implements ITickable, IDebuggable, 
         for (TileTank tile : tanks) {
             FluidStack fluid = tile.tank.getFluid();
             if (fluid != null) {
-                gas = fluid.getFluid().isGaseous(fluid);
+                gas = fluid.getFluid().getFluidType().isLighterThanAir();
                 break;
             }
         }
